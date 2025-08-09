@@ -66,21 +66,34 @@
     }
     
     /* Navbar styles */
-    .navbar {
-      transition: all 0.3s ease;
-    }
-    .navbar.scrolled {
-      background-color: rgba(90, 62, 43, 0.95);
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-    .navbar.scrolled .nav-link,
-    .navbar.scrolled .nav-cta,
-    .navbar.scrolled .logo-text {
-      color: white !important;
-    }
-    .navbar.scrolled .hamburger span {
-      background-color: white;
-    }
+    /* When navbar is scrolled */
+.navbar.scrolled {
+  background-color: rgba(90, 62, 43, 0.95);
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+/* Change link, button, and logo colors */
+.navbar.scrolled .nav-link,
+.navbar.scrolled .nav-cta,
+.navbar.scrolled .logo-text {
+  color: white !important;
+}
+
+/* Make hamburger icon lines white when scrolled */
+.navbar.scrolled .hamburger span {
+  background-color: white;
+}
+
+/* ✅ Fix for mobile menu text when scrolled */
+@media (max-width: 768px) {
+  .navbar.scrolled .nav-links {
+    background-color: rgba(90, 62, 43, 0.95); /* match navbar */
+  }
+  .navbar.scrolled .nav-links a {
+    color: white !important;
+  }
+}
+
     .hamburger {
       display: none;
       cursor: pointer;
@@ -151,7 +164,7 @@
       <a href="#about" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
       <a href="#services" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
       <a href="#packages" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
-      <a href="#bookstagram-signup" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Host a Tour</a>
+      <a href="#bookstagram-signup" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host
       <a href="#contact" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
       <a href="#packages" class="ml-4 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
     </div>
@@ -487,7 +500,7 @@ Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I
       <p class="text-sm italic text-[color:var(--muted)]">We typically respond within 24–48 hours.</p>
     </div>
 
-    <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform"
+    <a href="mailto:lumosbooktours@gmail.com"
        class="inline-block px-8 py-3 rounded-full text-lg font-medium"
        style="background:var(--deep-brown); color:white;">
        Contact Us Now
@@ -512,7 +525,7 @@ Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I
       <a href="#" class="text-sm footer-link">Home</a>
       <a href="#services" class="text-sm footer-link">Services</a>
       <a href="#packages" class="text-sm footer-link">Packages</a>
-      <a href="#bookstagram-signup" class="text-sm footer-link">Host a Tour</a>
+      <a href="#bookstagram-signup" class="text-sm footer-link">Become a Tour Host
       <a href="#contact" class="text-sm footer-link">Contact</a>
     </nav>
   </div>
