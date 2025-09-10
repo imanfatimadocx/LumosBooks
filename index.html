@@ -113,6 +113,14 @@
       .hamburger {
         display: block;
       }
+      /* Add this if you don’t already have Tailwind line-clamp plugin */
+    .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3; 
+    -webkit-box-orient: vertical;  
+    overflow: hidden;
+}
+
       .nav-links {
         position: fixed;
         top: 70px;
@@ -259,6 +267,83 @@ Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I
       <path d="M0 100 C360 0, 1080 160, 1440 60 L1440 0 L0 0 Z" fill="var(--bg-cream)"></path>
     </svg>
   </section>
+    <!-- TESTIMONIALS SECTION -->
+  <section id="testimonials" class="py-20 px-6 bg-white">
+    <div class="max-w-6xl mx-auto">
+      <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">What Authors Are Saying</h2>
+
+      <div class="grid md:grid-cols-3 gap-8">
+      <!-- Testimonial 1 -->
+<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+  <div class="testimonial-text relative">
+    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-1">
+      "Hello, I'm K.loral, an indie author writing dark fantasy, and I just want to give a huge thank you to LumosBooktours. It has been such a wonderful organization to work with. I was hesitant in the beginning, but they really went above and beyond to make me comfortable. They adapted to my needs and my wishes in this tour and have been both professional and kind every single day, keeping me up to date on everything happening in my tour. They worked so hard to help me get my book out there, and I just need to let any indie author know that if they need some help, lumosbooktours will work hard for you. Be professional, easy to communicate, and just so kind every step of the way. If anyone had any doubts, they can reach out to me directly"
+    </p>
+    <button 
+      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
+      onclick="toggleText('testimonial-text-1', this)">
+      Read more
+    </button>
+  </div>
+
+  <div class="testimonial-author mt-6 flex gap-4 items-center">
+    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">KL</div>
+    <div>
+      <h4 class="title-font font-semibold">K.Loral</h4>
+      <p class="text-sm text-[color:var(--muted)]">Dark Fantasy Author</p>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</div>
+
+
+        <!-- Testimonial 2 -->
+<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+  <div class="testimonial-text relative">
+    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-2">
+     Your communication was brilliant, you kept me updated regularly and created lots of fun and interesting posts which made the tour unique. You have a great pool of reviewers, who went above and beyond in being creative with their posts. I felt it was good value for money, and would definitely use your services in the future!
+    </p>
+    <button 
+      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
+      onclick="toggleText('testimonial-text-2', this)">
+      Read more
+    </button>
+  </div>
+
+  <div class="testimonial-author mt-6 flex gap-4 items-center">
+    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">ET</div>
+    <div>
+      <h4 class="title-font font-semibold">Estelle Tudor</h4>
+      <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</div>
+
+        <!-- Testimonial 3 -->
+<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+  <div class="testimonial-text relative">
+    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-3">
+     As an Indie author I'd definitely recommend working with Lumos. I approached them for promotional content (reels) and they did not disappoint. They were super friendly, quick and incredible. In less than a week I was given what I purchased. On top of that they made sure there was enough communication for me to agree on ehsy she'd make. One more thing, she was very understanding and patient with me when it came to making overseas payment
+    </p>
+    <button 
+      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
+      onclick="toggleText('testimonial-text-3', this)">
+      Read more
+    </button>
+  </div>
+
+  <div class="testimonial-author mt-6 flex gap-4 items-center">
+    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">ED</div>
+    <div>
+      <h4 class="title-font font-semibold">E.L. Deliza</h4>
+      <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
+      <div class="stars">★★★★★</div>
+    </div>
+  </div>
+</div>
+
+  </section>
 
   <!-- Services -->
   <section id="services" class="py-20 px-6 bg-[color:var(--bg-cream)]">
@@ -395,6 +480,7 @@ Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I
     </div>
   </div>
 </section>
+
 <!-- Bookstagrammer Sign-Up -->
 <section id="bookstagram-signup" class="py-20 px-6 bg-[color:var(--bg-cream)]">
   <div class="max-w-6xl mx-auto">
@@ -551,6 +637,17 @@ Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I
         navbar.classList.remove('scrolled');
       }
     });
+  function toggleText(id, btn) {
+    const textElement = document.getElementById(id);
+    textElement.classList.toggle("line-clamp-3");
+    
+    if (textElement.classList.contains("line-clamp-3")) {
+      btn.innerText = "Read more";
+    } else {
+      btn.innerText = "Read less";
+    }
+  }
+
   </script>
 </body>
 </html>
