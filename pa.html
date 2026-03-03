@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="./images/logo.jpg">
+  <title>Author PA & Marketing Support - Lumos Book Tours</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-cream: #f6f1e7;
+      --warm-cream: #fff9f2;
+      --deep-brown: #5a3e2b;
+      --dark-text: #3a2e25;
+      --tan: #d4a373;
+      --muted: #8b7565;
+    }
+
+    html, body { height: 100%; }
+    .title-font { font-family: 'Playfair Display', serif; color: var(--deep-brown); letter-spacing: 0.6px; }
+    .body-font  { font-family: 'Poppins', sans-serif; color: var(--dark-text); }
+    .icon-stroke { stroke: var(--deep-brown); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .card-cream { background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--warm-cream)); border: 1px solid rgba(90,62,43,0.08); }
+    .footer-link:hover { color: var(--tan); }
+
+    .navbar.scrolled {
+      background-color: rgba(90, 62, 43, 0.95);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .navbar.scrolled .nav-link,
+    .navbar.scrolled .nav-cta,
+    .navbar.scrolled .logo-text { color: white !important; }
+    .navbar.scrolled .hamburger span { background-color: white; }
+    @media (max-width: 768px) {
+      .navbar.scrolled .nav-links { background-color: rgba(90,62,43,0.95); }
+      .navbar.scrolled .nav-links a { color: white !important; }
+    }
+
+    .hamburger { display: none; cursor: pointer; }
+    .hamburger span { display: block; width: 25px; height: 2px; background-color: var(--deep-brown); margin: 5px 0; transition: all 0.3s ease; }
+    .nav-links { display: flex; transition: all 0.3s ease; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links {
+        position: fixed; top: 70px; left: -100%;
+        width: 100%; height: calc(100vh - 70px);
+        background-color: var(--warm-cream);
+        flex-direction: column; align-items: center;
+        padding: 20px 0; transition: all 0.3s ease;
+      }
+      .nav-links.active { left: 0; }
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    }
+
+    .pkg-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(90,62,43,0.12); }
+
+    .line-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body class="body-font bg-[color:var(--bg-cream)] leading-relaxed">
+
+<!-- Navbar -->
+<nav class="navbar fixed w-full z-50 py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)]">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <a href="index.html" class="flex items-center space-x-3">
+      <img src="./images/logo.jpg" alt="Lumos Book Tours Logo" class="h-10 w-auto object-contain">
+      <span class="title-font text-xl font-bold text-[color:var(--deep-brown)] logo-text">Lumos Book Tours</span>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#about"       class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
+      <a href="index.html#services"    class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
+      <a href="packages.html"          class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
+      <a href="index.html#bookstagram" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
+      <a href="policy.html"            class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
+      <a href="index.html#contact"     class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
+      <a href="packages.html"          class="ml-2 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="min-h-[48vh] flex items-center justify-center pt-28 pb-16 px-6" style="background: linear-gradient(160deg, var(--warm-cream) 0%, #ede5d4 100%);">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="text-sm font-medium tracking-widest uppercase text-[color:var(--tan)] mb-3">Limited Availability</p>
+    <h1 class="title-font text-4xl md:text-6xl font-bold mb-5 leading-tight">Author PA &<br><em class="font-normal">Marketing Support</em></h1>
+    <p class="text-lg text-[color:var(--muted)] max-w-2xl mx-auto mb-8">
+      Structured content and marketing support for indie authors who want consistent visibility without handling everything alone.
+    </p>
+    <a href="#pricing" class="inline-block px-8 py-3 rounded-full font-medium text-sm text-white" style="background: linear-gradient(90deg, var(--deep-brown), #6a4a3a);">View Services & Pricing</a>
+  </div>
+</header>
+
+<!-- WHO THIS IS FOR -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2">Is This Right For You?</p>
+        <h2 class="title-font text-3xl md:text-4xl font-bold mb-6">These services are suited for authors who…</h2>
+        <div class="space-y-4">
+          <div class="flex items-start gap-3">
+            <span class="text-[color:var(--tan)] text-lg mt-0.5">✦</span>
+            <p class="text-[color:var(--muted)]">Struggle to stay consistent on social media</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-[color:var(--tan)] text-lg mt-0.5">✦</span>
+            <p class="text-[color:var(--muted)]">Need help with short-form video content</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-[color:var(--tan)] text-lg mt-0.5">✦</span>
+            <p class="text-[color:var(--muted)]">Want assistance managing ARCs or scheduling</p>
+          </div>
+          <div class="flex items-start gap-3">
+            <span class="text-[color:var(--tan)] text-lg mt-0.5">✦</span>
+            <p class="text-[color:var(--muted)]">Prefer having organized support instead of handling everything alone</p>
+          </div>
+        </div>
+      </div>
+      <div class="card-cream rounded-2xl p-8" style="border-left: 4px solid var(--tan);">
+        <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-3">A Note from Lumos</p>
+        <p class="text-[color:var(--muted)] italic text-sm leading-relaxed">
+          After working on multiple author tours and managing consistent promotional content for indie authors, Lumos now offers limited PA services for authors who need structured support with content and marketing tasks. Limited slots are available to maintain quality and a manageable workload.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="py-20 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">Client Feedback</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">What Authors Are Saying</h2>
+    <div class="grid md:grid-cols-3 gap-8 items-start">
+
+      <div class="card-cream rounded-2xl p-7 flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic text-sm leading-relaxed line-clamp-4 mb-3" id="pa-t1">
+            Working with Lumi has taken so much pressure off my plate. I used to spend hours stressing over reels and still couldn't get the reach I wanted. Within three weeks of them creating them for me, my views noticeably jumped and my content finally started getting in front of new readers. They understand pacing, hooks, and what actually performs. If you're overwhelmed trying to keep up with video content, they make it easy and are so easy to work with!
+          </p>
+          <button class="text-xs font-semibold underline text-[color:var(--muted)]" onclick="toggleText('pa-t1', this)">Read more</button>
+        </div>
+        <div class="mt-5 flex gap-3 items-center">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background: var(--deep-brown);">CZ</div>
+          <div>
+            <p class="font-semibold text-sm text-[color:var(--dark-text)]">CZ Reeves</p>
+            <p class="text-xs text-[color:var(--muted)]">Indie Author</p>
+            <div class="text-[color:var(--tan)] text-xs">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl p-7 flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic text-sm leading-relaxed line-clamp-4 mb-3" id="pa-t2">
+            I highly recommend Lumos Book Tours. I hired them to do book reels, and they have all been great! I was very impressed with all the effects on the reels and how detail-oriented they are. They are also very responsive to feedback and really care about their clients. Reliable, diligent, and the reels perform much better than the ones I make myself. I immediately hired them to create reels for my other books.
+          </p>
+          <button class="text-xs font-semibold underline text-[color:var(--muted)]" onclick="toggleText('pa-t2', this)">Read more</button>
+        </div>
+        <div class="mt-5 flex gap-3 items-center">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background: var(--deep-brown);">KS</div>
+          <div>
+            <p class="font-semibold text-sm text-[color:var(--dark-text)]">Kathy Strobos</p>
+            <p class="text-xs text-[color:var(--muted)]">Indie Author</p>
+            <div class="text-[color:var(--tan)] text-xs">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl p-7 flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic text-sm leading-relaxed line-clamp-4 mb-3" id="pa-t3">
+            Working with Lumos Book Tour was a great experience. They created Instagram reels for my books that truly captured the heart of my story, turning hooks into engaging, eye-catching content. If you're an author who needs help with short-form video marketing, I recommend Lumos Book Tour.
+          </p>
+          <button class="text-xs font-semibold underline text-[color:var(--muted)]" onclick="toggleText('pa-t3', this)">Read more</button>
+        </div>
+        <div class="mt-5 flex gap-3 items-center">
+          <div class="w-10 h-10 rounded-2xl flex items-center justify-center text-sm font-bold text-white flex-shrink-0" style="background: var(--deep-brown);">EW</div>
+          <div>
+            <p class="font-semibold text-sm text-[color:var(--dark-text)]">Erika Wilde</p>
+            <p class="text-xs text-[color:var(--muted)]">Spicy Romance Author</p>
+            <div class="text-[color:var(--tan)] text-xs">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES OFFERED -->
+<section class="py-16 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">What We Do</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-10">Services Offered</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-5">
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Reels creation</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Content pulling & repurposing</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">ARC management</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Social media management</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Posting & scheduling</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Engagement support</p>
+      </div>
+      <div class="card-cream rounded-xl p-5 flex items-center gap-3 sm:col-span-2 md:col-span-1">
+        <span class="text-[color:var(--tan)] text-lg">✦</span>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">General admin assistance</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" class="py-20 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">Individual Services</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-4">Services & Pricing</h2>
+    <p class="text-center text-[color:var(--muted)] mb-14 max-w-xl mx-auto">All services can be combined or customized. Reach out to discuss what works best for your situation.</p>
+
+    <!-- Reels Section -->
+    <div class="mb-14">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+        <h3 class="title-font text-xl font-bold whitespace-nowrap">Reels Creation</h3>
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+      </div>
+
+      <div class="grid md:grid-cols-2 gap-8">
+        <!-- Weekly Reels -->
+        <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+          <div class="flex justify-between items-start mb-4">
+            <h4 class="title-font font-bold text-xl">Weekly Reels</h4>
+            <div class="text-right">
+              <div class="text-2xl font-bold text-[color:var(--tan)]">$40</div>
+              <div class="text-xs text-[color:var(--muted)]">per week</div>
+            </div>
+          </div>
+          <p class="text-sm text-[color:var(--muted)] mb-4">5 reels per week — planned, scripted (if needed), edited, and delivered weekly to maintain steady visibility and growth.</p>
+          <div class="bg-[color:var(--bg-cream)] rounded-xl p-4 mb-6 flex-grow">
+            <p class="text-xs font-semibold text-[color:var(--deep-brown)] mb-2">Best suited for:</p>
+            <ul class="text-xs text-[color:var(--muted)] space-y-1">
+              <li>✦ Authors building consistent audience engagement</li>
+              <li>✦ Those wanting regular posting without gaps</li>
+              <li>✦ Authors focusing on growth over time</li>
+            </ul>
+          </div>
+          <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Support%20Inquiry%20-%20Weekly%20Reels"
+             class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+             Enquire
+          </a>
+        </article>
+
+        <!-- One-Time Packages -->
+        <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+          <h4 class="title-font font-bold text-xl mb-4">One-Time Reel Packages</h4>
+          <div class="space-y-3 mb-6 flex-grow">
+            <div class="flex justify-between items-center py-2 border-b border-[color:rgba(90,62,43,0.08)]">
+              <span class="text-sm text-[color:var(--muted)]">Single reel</span>
+              <span class="font-bold text-[color:var(--tan)]">$10</span>
+            </div>
+            <div class="flex justify-between items-center py-2 border-b border-[color:rgba(90,62,43,0.08)]">
+              <span class="text-sm text-[color:var(--muted)]">12 reels</span>
+              <span class="font-bold text-[color:var(--tan)]">$100</span>
+            </div>
+            <div class="flex justify-between items-center py-2">
+              <span class="text-sm text-[color:var(--muted)]">25 reels</span>
+              <span class="font-bold text-[color:var(--tan)]">$200</span>
+            </div>
+          </div>
+          <p class="text-xs text-[color:var(--muted)] mb-6">All reels are delivered together and can be scheduled over time. Works well for new releases, backlist promotion, or authors wanting ready-to-post content.</p>
+          <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Support%20Inquiry%20-%20Reel%20Package"
+             class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+             Enquire
+          </a>
+        </article>
+      </div>
+    </div>
+
+    <!-- Other Individual Services -->
+    <div class="mb-14">
+      <div class="flex items-center gap-4 mb-8">
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+        <h3 class="title-font text-xl font-bold whitespace-nowrap">Other Individual Services</h3>
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+      </div>
+      <div class="grid md:grid-cols-3 gap-6">
+        <div class="pkg-card card-cream rounded-2xl p-6 text-center shadow-sm">
+          <div class="text-2xl font-bold text-[color:var(--tan)] mb-2">$150</div>
+          <h4 class="title-font font-bold text-lg mb-2">Content Pulling</h4>
+          <p class="text-xs text-[color:var(--muted)]">Repurposing existing material into structured posts and captions.</p>
+        </div>
+        <div class="pkg-card card-cream rounded-2xl p-6 text-center shadow-sm">
+          <div class="text-2xl font-bold text-[color:var(--tan)] mb-2">$150</div>
+          <h4 class="title-font font-bold text-lg mb-2">ARC Management</h4>
+          <p class="text-xs text-[color:var(--muted)]">Organizing ARC team, communication, follow-ups, and coordination.</p>
+        </div>
+        <div class="pkg-card card-cream rounded-2xl p-6 text-center shadow-sm">
+          <div class="text-2xl font-bold text-[color:var(--tan)] mb-2">$50<span class="text-base font-normal">/week</span></div>
+          <h4 class="title-font font-bold text-lg mb-2">Social Media Management</h4>
+          <p class="text-xs text-[color:var(--muted)]">5 posts per week + scheduling. Includes content planning, caption writing, and basic engagement monitoring.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Monthly Bundles -->
+    <div>
+      <div class="flex items-center gap-4 mb-8">
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+        <h3 class="title-font text-xl font-bold whitespace-nowrap">Monthly Bundles</h3>
+        <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+      </div>
+      <p class="text-center text-sm text-[color:var(--muted)] mb-8">For authors who want structured, ongoing support rather than separate services.</p>
+      <div class="grid md:grid-cols-3 gap-8">
+
+        <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-2">Starter Content</h4>
+          <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">$200<span class="text-base font-normal text-[color:var(--muted)]">/mo</span></div>
+          <ul class="space-y-2 text-sm text-[color:var(--muted)] mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 15 reels per month</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Basic content planning</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Caption assistance</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Scheduling guidance</li>
+          </ul>
+          <p class="text-xs text-[color:var(--muted)] italic mb-6">Best for authors who want steady content without full management.</p>
+          <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Enquiry%20-%20Starter%20Content"
+             class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+             Enquire
+          </a>
+        </article>
+
+        <article class="pkg-card relative rounded-2xl p-8 flex flex-col shadow-lg border-2" style="border-color: var(--tan); background: linear-gradient(180deg, #fffaf5, #fff9f2);">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+            <span class="px-4 py-1 rounded-full text-xs font-bold tracking-wide uppercase" style="background: var(--tan); color: white;">Best Value</span>
+          </div>
+          <h4 class="title-font font-bold text-2xl mt-4 mb-2">Growth Support</h4>
+          <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">$350<span class="text-base font-normal text-[color:var(--muted)]">/mo</span></div>
+          <ul class="space-y-2 text-sm text-[color:var(--muted)] mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 20 reels per month</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Content planning</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Caption writing</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Scheduling</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Engagement support</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Monthly performance check-in</li>
+          </ul>
+          <p class="text-xs text-[color:var(--muted)] italic mb-6">Best for authors actively trying to grow reach and visibility.</p>
+          <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Enquiry%20-%20Growth%20Support"
+             class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium text-white" style="background: var(--deep-brown);">
+             Enquire
+          </a>
+        </article>
+
+        <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-2">Full Author Support</h4>
+          <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">Custom</div>
+          <ul class="space-y-2 text-sm text-[color:var(--muted)] mb-6 flex-grow">
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Weekly reels</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Social media management</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> ARC coordination</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Content strategy</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Admin support</li>
+            <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Campaign planning</li>
+          </ul>
+          <p class="text-xs text-[color:var(--muted)] italic mb-6">Designed for authors who want ongoing, hands-on marketing assistance.</p>
+          <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Enquiry%20-%20Full%20Author%20Support"
+             class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+             Get a Quote
+          </a>
+        </article>
+
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-4xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">The Process</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">How It Works</h2>
+    <div class="grid sm:grid-cols-2 gap-5">
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">1</div>
+        <div class="card-cream rounded-xl p-4 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] text-sm mb-1">We discuss your goals and workload</p>
+          <p class="text-xs text-[color:var(--muted)]">A brief conversation to understand where you need support.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">2</div>
+        <div class="card-cream rounded-xl p-4 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] text-sm mb-1">A clear plan is created</p>
+          <p class="text-xs text-[color:var(--muted)]">Based on the services selected, we map out a structured approach.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">3</div>
+        <div class="card-cream rounded-xl p-4 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] text-sm mb-1">Deliverables and timelines are agreed upon</p>
+          <p class="text-xs text-[color:var(--muted)]">Everything is clear before we begin — no surprises.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-4">
+        <div class="flex-shrink-0 w-9 h-9 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--tan);">4</div>
+        <div class="card-cream rounded-xl p-4 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] text-sm mb-1">Content is created and managed</p>
+          <p class="text-xs text-[color:var(--muted)]">We get to work according to the agreed plan.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 px-6" style="background: linear-gradient(135deg, var(--deep-brown), #3a2414);">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="font-bold text-3xl md:text-4xl mb-4 text-white" style="font-family: 'Playfair Display', serif;">Ready to Work Together?</h2>
+    <p class="mb-3 text-white/70">Limited slots are available to maintain quality and a manageable workload.</p>
+    <p class="mb-8 text-white/60 text-sm">You will be contacted after your submission has been reviewed.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="mailto:lumosbooktours@gmail.com?subject=PA%20Support%20Interest"
+         class="inline-block px-8 py-3 rounded-full font-semibold text-sm"
+         style="background: var(--tan); color: var(--deep-brown);">
+         Complete the PA Interest Form
+      </a>
+      <a href="mailto:lumosbooktours@gmail.com"
+         class="inline-block px-8 py-3 rounded-full font-medium text-sm border-2 border-white/40 text-white hover:bg-white/10 transition">
+         Email with Questions
+      </a>
+    </div>
+    <p class="mt-6 text-white/50 text-xs">lumosbooktours@gmail.com</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+      <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2">
+      <p class="text-sm text-white/80 italic">where stories shine brighter</p>
+    </div>
+    <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
+      <a href="index.html"             class="text-sm footer-link">Home</a>
+      <a href="index.html#services"    class="text-sm footer-link">Services</a>
+      <a href="packages.html"          class="text-sm footer-link">Packages</a>
+      <a href="index.html#bookstagram" class="text-sm footer-link">Become a Tour Host</a>
+      <a href="policy.html"            class="text-sm footer-link">Policy</a>
+      <a href="index.html#contact"     class="text-sm footer-link">Contact</a>
+    </nav>
+  </div>
+  <div class="text-center mt-6 text-sm text-white/60">
+    &copy; <span id="year"></span> Lumos Book Tours. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  function toggleText(id, btn) {
+    const el = document.getElementById(id);
+    el.classList.toggle('line-clamp-4');
+    btn.textContent = el.classList.contains('line-clamp-4') ? 'Read more' : 'Read less';
+  }
+</script>
+</body>
+</html>

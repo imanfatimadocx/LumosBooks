@@ -1,0 +1,507 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="icon" type="image/png" href="./images/logo.jpg">
+  <title>Book Tours - Lumos Book Tours</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --bg-cream: #f6f1e7;
+      --warm-cream: #fff9f2;
+      --deep-brown: #5a3e2b;
+      --dark-text: #3a2e25;
+      --tan: #d4a373;
+      --muted: #8b7565;
+    }
+
+    html, body { height: 100%; }
+    .title-font { font-family: 'Playfair Display', serif; color: var(--deep-brown); letter-spacing: 0.6px; }
+    .body-font  { font-family: 'Poppins', sans-serif; color: var(--dark-text); }
+    .icon-stroke { stroke: var(--deep-brown); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+    .card-cream { background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--warm-cream)); border: 1px solid rgba(90,62,43,0.08); }
+    .footer-link:hover { color: var(--tan); }
+
+    .navbar.scrolled {
+      background-color: rgba(90, 62, 43, 0.95);
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+    .navbar.scrolled .nav-link,
+    .navbar.scrolled .nav-cta,
+    .navbar.scrolled .logo-text { color: white !important; }
+    .navbar.scrolled .hamburger span { background-color: white; }
+    @media (max-width: 768px) {
+      .navbar.scrolled .nav-links { background-color: rgba(90,62,43,0.95); }
+      .navbar.scrolled .nav-links a { color: white !important; }
+    }
+
+    .hamburger { display: none; cursor: pointer; }
+    .hamburger span { display: block; width: 25px; height: 2px; background-color: var(--deep-brown); margin: 5px 0; transition: all 0.3s ease; }
+    .nav-links { display: flex; transition: all 0.3s ease; }
+
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links {
+        position: fixed; top: 70px; left: -100%;
+        width: 100%; height: calc(100vh - 70px);
+        background-color: var(--warm-cream);
+        flex-direction: column; align-items: center;
+        padding: 20px 0; transition: all 0.3s ease;
+      }
+      .nav-links.active { left: 0; }
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px, 5px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px, -5px); }
+    }
+
+    .pkg-card { transition: transform 0.25s ease, box-shadow 0.25s ease; }
+    .pkg-card:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(90,62,43,0.12); }
+
+    .faq-answer { max-height: 0; overflow: hidden; transition: max-height 0.35s ease, padding 0.25s ease; }
+    .faq-answer.open { max-height: 400px; padding-top: 12px; }
+    .faq-btn svg { transition: transform 0.3s ease; }
+    .faq-btn.open svg { transform: rotate(180deg); }
+  </style>
+</head>
+<body class="body-font bg-[color:var(--bg-cream)] leading-relaxed">
+
+<!-- Navbar -->
+<nav class="navbar fixed w-full z-50 py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)]">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
+    <a href="index.html" class="flex items-center space-x-3">
+      <img src="./images/logo.jpg" alt="Lumos Book Tours Logo" class="h-10 w-auto object-contain">
+      <span class="title-font text-xl font-bold text-[color:var(--deep-brown)] logo-text">Lumos Book Tours</span>
+    </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#about"       class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
+      <a href="index.html#services"    class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
+      <a href="packages.html"          class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
+      <a href="index.html#bookstagram" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
+      <a href="policy.html"            class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
+      <a href="index.html#contact"     class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
+      <a href="packages.html"          class="ml-2 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
+    </div>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header class="min-h-[50vh] flex items-center justify-center pt-28 pb-16 px-6" style="background: linear-gradient(160deg, var(--warm-cream) 0%, #ede5d4 100%);">
+  <div class="max-w-4xl mx-auto text-center">
+    <p class="text-sm font-medium tracking-widest uppercase text-[color:var(--tan)] mb-3">Promotional Campaigns</p>
+    <h1 class="title-font text-4xl md:text-6xl font-bold mb-5 leading-tight">Book Tours<br><em class="font-normal">with Lumos</em></h1>
+    <p class="text-lg text-[color:var(--muted)] max-w-2xl mx-auto mb-8">
+      Structured, coordinated campaigns that place your book in front of engaged readers across multiple platforms, over a carefully planned schedule.
+    </p>
+    <div class="flex flex-col sm:flex-row gap-3 justify-center">
+      <a href="#packages" class="inline-block px-8 py-3 rounded-full font-medium text-sm text-white" style="background: linear-gradient(90deg, var(--deep-brown), #6a4a3a);">View Packages</a>
+      <a href="#faq"      class="inline-block px-8 py-3 rounded-full font-medium text-sm border-2 border-[color:var(--tan)] text-[color:var(--deep-brown)] bg-white/80">FAQs</a>
+    </div>
+  </div>
+</header>
+
+<!-- WHAT IS A BOOK TOUR -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-5xl mx-auto">
+    <div class="grid md:grid-cols-2 gap-12 items-center">
+      <div>
+        <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2">The Basics</p>
+        <h2 class="title-font text-3xl md:text-4xl font-bold mb-6">What Is a Book Tour?</h2>
+        <p class="text-[color:var(--muted)] mb-4">
+          A book tour is a scheduled promotional campaign where multiple reader accounts post about your book over a set period of time.
+        </p>
+        <p class="text-[color:var(--muted)]">
+          Instead of relying on a single post, your book is featured across several accounts — building consistent, meaningful exposure right when it matters most.
+        </p>
+      </div>
+      <div class="grid grid-cols-2 gap-4">
+        <div class="card-cream rounded-2xl p-5">
+          <svg class="w-8 h-8 mb-3" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3c3 2 6 2 9 0v18H3V3c3 2 6 2 9 0z"/></svg>
+          <p class="text-sm font-semibold text-[color:var(--deep-brown)]">Reviews</p>
+        </div>
+        <div class="card-cream rounded-2xl p-5">
+          <svg class="w-8 h-8 mb-3" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 11h4l8-5v14l-8-5H3z"/></svg>
+          <p class="text-sm font-semibold text-[color:var(--deep-brown)]">Reels</p>
+        </div>
+        <div class="card-cream rounded-2xl p-5">
+          <svg class="w-8 h-8 mb-3" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3v10"/><path class="icon-stroke" d="M8 18l4 3 4-3"/></svg>
+          <p class="text-sm font-semibold text-[color:var(--deep-brown)]">Cover Features</p>
+        </div>
+        <div class="card-cream rounded-2xl p-5">
+          <svg class="w-8 h-8 mb-3" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 7h16v10H4z"/><path class="icon-stroke" d="M8 11h8"/></svg>
+          <p class="text-sm font-semibold text-[color:var(--deep-brown)]">Interviews & Excerpts</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHO TOURS ARE FOR -->
+<section class="py-16 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-5xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">Is This For You?</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-10">Who Tours Are For</h2>
+    <div class="grid sm:grid-cols-2 md:grid-cols-4 gap-6">
+      <div class="card-cream rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background: rgba(212,163,115,0.2);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3c3 2 6 2 9 0v18H3V3c3 2 6 2 9 0z"/></svg>
+        </div>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Indie authors releasing a new book</p>
+      </div>
+      <div class="card-cream rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background: rgba(212,163,115,0.2);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 12c4-4 6-4 9-3 3 1 4 4 7 4"/></svg>
+        </div>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Authors relaunching or promoting backlist titles</p>
+      </div>
+      <div class="card-cream rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background: rgba(212,163,115,0.2);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 7h18v4H3z"/><path class="icon-stroke" d="M6 11v6"/></svg>
+        </div>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Authors wanting structured, coordinated exposure</p>
+      </div>
+      <div class="card-cream rounded-2xl p-6 text-center">
+        <div class="w-12 h-12 rounded-full flex items-center justify-center mx-auto mb-4" style="background: rgba(212,163,115,0.2);">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 19c2-3 5-6 9-6s7 3 9 6"/></svg>
+        </div>
+        <p class="text-sm font-medium text-[color:var(--dark-text)]">Writers who don't have time to manage multiple hosts</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-4xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">The Process</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-14">How Lumos Tours Work</h2>
+    <div class="flex flex-col gap-5">
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">1</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">Choose a package & confirm your date</p>
+          <p class="text-sm text-[color:var(--muted)]">Fill out the booking form and select the tour that fits your needs. Your slot is confirmed once payment is received.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">2</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">Host signups open & coordination begins</p>
+          <p class="text-sm text-[color:var(--muted)]">We recruit and match hosts that fit your genre for maximum relevance and engagement.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">3</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">ARCs organized & distributed</p>
+          <p class="text-sm text-[color:var(--muted)]">Review copies are handled and distributed to confirmed hosts on your behalf.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">4</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">Graphics & posting schedule created</p>
+          <p class="text-sm text-[color:var(--muted)]">Promotional materials are designed and a clear timeline is provided to all participating hosts.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--deep-brown);">5</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">Tour runs with ongoing communication</p>
+          <p class="text-sm text-[color:var(--muted)]">We stay in contact with hosts throughout the tour. You're kept updated — never left guessing.</p>
+        </div>
+      </div>
+      <div class="flex items-start gap-5">
+        <div class="flex-shrink-0 w-10 h-10 rounded-full flex items-center justify-center font-bold text-white text-sm" style="background: var(--tan);">6</div>
+        <div class="card-cream rounded-2xl p-5 flex-grow">
+          <p class="font-semibold text-[color:var(--deep-brown)] mb-1">Wrap-up recap delivered to you</p>
+          <p class="text-sm text-[color:var(--muted)]">Once the tour concludes, you receive a summary with links, highlights, and analytics (Premium).</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PACKAGES -->
+<section id="packages" class="py-20 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-6xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">Pricing</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-4">Tour Packages</h2>
+    <p class="text-center text-[color:var(--muted)] mb-12 max-w-xl mx-auto">Every package includes host coordination, ARC handling, and promotional graphics. Choose the scale that suits your campaign.</p>
+
+    <!-- Main Packages -->
+    <div class="grid md:grid-cols-3 gap-8 mb-14">
+
+      <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+        <h3 class="title-font font-bold text-2xl mb-2">Basic Tour</h3>
+        <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">$99</div>
+        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-8 flex-grow">
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 5–7 reviewers</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 7-day tour</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> ARC coordination</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Promo graphics</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+           Book Basic Tour
+        </a>
+      </article>
+
+      <article class="pkg-card relative rounded-2xl p-8 flex flex-col shadow-lg border-2" style="border-color: var(--tan); background: linear-gradient(180deg, #fffaf5, #fff9f2);">
+        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
+          <span class="px-4 py-1 rounded-full text-xs font-bold tracking-wide uppercase" style="background: var(--tan); color: white;">Most Popular</span>
+        </div>
+        <h3 class="title-font font-bold text-2xl mt-4 mb-2">Standard Tour</h3>
+        <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">$150</div>
+        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-8 flex-grow">
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 10+ reviewers</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 10-day tour</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> ARC handling</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Teaser reel</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Graphics</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Cross-platform promotion</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium text-white" style="background: var(--deep-brown);">
+           Book Standard Tour
+        </a>
+      </article>
+
+      <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+        <h3 class="title-font font-bold text-2xl mb-2">Premium Tour</h3>
+        <div class="text-3xl font-bold text-[color:var(--tan)] mb-5">$300</div>
+        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-8 flex-grow">
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 15+ reviewers</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 14-day tour</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> ARC coordination</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Teaser + trailer</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Interview or spotlight feature</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Tour-end analytics recap</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Media kit graphics</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+           Book Premium Tour
+        </a>
+      </article>
+    </div>
+
+    <!-- Divider -->
+    <div class="flex items-center gap-4 mb-10">
+      <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+      <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] whitespace-nowrap">Focused Campaigns</p>
+      <div class="flex-grow h-px bg-[color:rgba(90,62,43,0.12)]"></div>
+    </div>
+
+    <!-- Focused Campaigns -->
+    <div class="grid md:grid-cols-2 gap-8">
+      <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212,163,115,0.18);">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3v10"/><path class="icon-stroke" d="M8 18l4 3 4-3"/></svg>
+          </div>
+          <div>
+            <h3 class="title-font font-bold text-xl">Cover Reveal</h3>
+            <div class="text-2xl font-bold text-[color:var(--tan)]">$80</div>
+          </div>
+        </div>
+        <ul class="space-y-2 text-sm text-[color:var(--muted)] mb-6 flex-grow">
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 10–15 hosts</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Coordinated reveal day</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Graphics</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Trailer support</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+           Book Cover Reveal
+        </a>
+      </article>
+
+      <article class="pkg-card card-cream rounded-2xl p-8 flex flex-col shadow-sm">
+        <div class="flex items-center gap-4 mb-4">
+          <div class="w-12 h-12 rounded-full flex items-center justify-center flex-shrink-0" style="background: rgba(212,163,115,0.18);">
+            <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 11h4l8-5v14l-8-5H3z"/></svg>
+          </div>
+          <div>
+            <h3 class="title-font font-bold text-xl">Release Day Blast</h3>
+            <div class="text-2xl font-bold text-[color:var(--tan)]">$80</div>
+          </div>
+        </div>
+        <ul class="space-y-2 text-sm text-[color:var(--muted)] mb-6 flex-grow">
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> 10–15 hosts</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Organized same-day posting</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Graphics</li>
+          <li class="flex items-center gap-2"><span style="color:var(--tan)">✦</span> Promotional push</li>
+        </ul>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block text-center px-6 py-2.5 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+           Book Release Blast
+        </a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIAL -->
+<section class="py-20 px-6 bg-white">
+  <div class="max-w-3xl mx-auto text-center">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-4">From an Author</p>
+    <blockquote class="title-font text-xl md:text-2xl italic font-normal text-[color:var(--deep-brown)] leading-relaxed mb-8">
+      "I will definitely recommend your services to others. I really enjoyed all of the reviews and seeing the different perspectives. I feel that I got more than my money's worth. Thank you for being so easy to work with and making a new author feel special — I will be back again when book two is complete!"
+    </blockquote>
+    <div class="flex items-center justify-center gap-3">
+      <div class="w-10 h-10 rounded-full flex items-center justify-center text-sm font-bold text-white" style="background: var(--deep-brown);">SS</div>
+      <div class="text-left">
+        <p class="font-semibold text-sm text-[color:var(--dark-text)]">Sonnet Shepherd</p>
+        <p class="text-xs text-[color:var(--muted)]">Indie Author</p>
+      </div>
+    </div>
+    <div class="text-[color:var(--tan)] mt-2 text-lg">★★★★★</div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq" class="py-20 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-3xl mx-auto">
+    <p class="text-xs font-semibold tracking-widest uppercase text-[color:var(--tan)] mb-2 text-center">Questions Answered</p>
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">Frequently Asked Questions</h2>
+    <div class="space-y-4">
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>Are reviews paid?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          No. Reviews are never paid for. Readers are not compensated for their opinions. What authors pay for is the coordination, scheduling, organization, graphics, communication, and overall time required to run a structured promotional campaign. All reviews shared during tours remain honest and voluntary.
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>What exactly am I paying for?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          You are paying for campaign planning, host outreach and selection, ARC coordination, scheduling and timeline management, graphic creation, communication and follow-ups, and ongoing tour oversight. The service fee covers the administrative work, organization, and structured promotion behind the campaign.
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>What genres do you accept?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          We consider all genres. However, if a project doesn't align with our audience or if we feel we may not be able to market the book effectively, we may decline the tour. In such cases, we're happy to refer authors to services that may be a better fit. This ensures every campaign receives proper attention and targeted promotion.
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>When should I book a tour?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          The minimum recommended booking window is 4 weeks before your desired start date. Many authors reserve slots 2–3 months in advance, especially for new releases or major campaigns. Early booking allows better planning, but inquiries are welcome at any time.
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>Can I book before my ARC is ready?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          Yes. You may reserve your slot in advance and provide materials closer to the tour date. We'll work with your timeline to ensure everything runs smoothly.
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl overflow-hidden">
+        <button class="faq-btn w-full flex items-center justify-between px-6 py-5 text-left font-semibold text-[color:var(--deep-brown)]" onclick="toggleFaq(this)">
+          <span>Will I receive updates during the tour?</span>
+          <svg class="w-5 h-5 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M6 9l6 6 6-6"/></svg>
+        </button>
+        <div class="faq-answer px-6 pb-5 text-sm text-[color:var(--muted)]">
+          Yes. Communication is maintained throughout the campaign, and authors receive a wrap-up recap once the tour concludes. You are never left wondering what is happening with your campaign.
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="py-20 px-6" style="background: linear-gradient(135deg, var(--deep-brown), #3a2414);">
+  <div class="max-w-3xl mx-auto text-center">
+    <h2 class="font-bold text-3xl md:text-4xl mb-4 text-white" style="font-family: 'Playfair Display', serif;">Ready to Book Your Tour?</h2>
+    <p class="mb-8 text-white/70">Applications are reviewed before confirmation. You'll be contacted after your submission is assessed.</p>
+    <div class="flex flex-col sm:flex-row gap-4 justify-center">
+      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+         class="inline-block px-8 py-3 rounded-full font-semibold text-sm"
+         style="background: var(--tan); color: var(--deep-brown);">
+         Complete the Booking Form
+      </a>
+      <a href="mailto:lumosbooktours@gmail.com"
+         class="inline-block px-8 py-3 rounded-full font-medium text-sm border-2 border-white/40 text-white hover:bg-white/10 transition">
+         Email Us a Question
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+      <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2">
+      <p class="text-sm text-white/80 italic">where stories shine brighter</p>
+    </div>
+    <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
+      <a href="index.html"             class="text-sm footer-link">Home</a>
+      <a href="index.html#services"    class="text-sm footer-link">Services</a>
+      <a href="packages.html"          class="text-sm footer-link">Packages</a>
+      <a href="index.html#bookstagram" class="text-sm footer-link">Become a Tour Host</a>
+      <a href="policy.html"            class="text-sm footer-link">Policy</a>
+      <a href="index.html#contact"     class="text-sm footer-link">Contact</a>
+    </nav>
+  </div>
+  <div class="text-center mt-6 text-sm text-white/60">
+    &copy; <span id="year"></span> Lumos Book Tours. All rights reserved.
+  </div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
+    });
+  });
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
+
+  function toggleFaq(btn) {
+    const answer = btn.nextElementSibling;
+    const isOpen = answer.classList.contains('open');
+    document.querySelectorAll('.faq-answer').forEach(a => a.classList.remove('open'));
+    document.querySelectorAll('.faq-btn').forEach(b => b.classList.remove('open'));
+    if (!isOpen) {
+      answer.classList.add('open');
+      btn.classList.add('open');
+    }
+  }
+</script>
+</body>
+</html>

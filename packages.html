@@ -5,743 +5,300 @@
   <meta name="viewport" content="width=device-width,initial-scale=1" />
   <link rel="icon" type="image/png" href="./images/logo.jpg">
   <title>Tour Packages - Lumos Book Tours</title>
-
-  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg-cream: #f6f1e7;
-      --warm-cream: #fff9f2;
-      --deep-brown: #5a3e2b;
-      --dark-text: #3a2e25;
-      --tan: #d4a373;
-      --muted: #8b7565;
+    :root{ --bg-cream:#f6f1e7; --warm-cream:#fff9f2; --deep-brown:#5a3e2b; --dark-text:#3a2e25; --tan:#d4a373; --muted:#8b7565; }
+    html,body{height:100%;}
+    .title-font{font-family:'Playfair Display',serif;color:var(--deep-brown);letter-spacing:0.6px;}
+    .body-font{font-family:'Poppins',sans-serif;color:var(--dark-text);}
+    .icon-stroke{stroke:var(--deep-brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;}
+    .card-cream{background:linear-gradient(180deg,rgba(255,255,255,0.95),var(--warm-cream));border:1px solid rgba(90,62,43,0.06);}
+    .footer-link:hover{color:var(--tan);}
+    .navbar.scrolled{background-color:rgba(90,62,43,0.95);box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+    .navbar.scrolled .nav-link,.navbar.scrolled .nav-cta,.navbar.scrolled .logo-text{color:white!important;}
+    .navbar.scrolled .hamburger span{background-color:white;}
+    @media(max-width:768px){
+      .navbar.scrolled .nav-links{background-color:rgba(90,62,43,0.95);}
+      .navbar.scrolled .nav-links a{color:white!important;}
     }
-
-    html,body { height: 100%; }
-
-    /* Glass card look for hero text */
-    .hero-card {
-      background: rgba(255,250,245,0.7);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(90,62,43,0.06);
-    }
-
-    /* Styled headings */
-    .title-font { font-family: 'Playfair Display', serif; color: var(--deep-brown); letter-spacing: 0.6px; }
-    .body-font { font-family: 'Poppins', sans-serif; color: var(--dark-text); }
-
-    /* Organic icon stroke */
-    .icon-stroke { stroke: var(--deep-brown); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-
-    /* cards */
-    .card-cream { background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--warm-cream)); border: 1px solid rgba(90,62,43,0.06); }
-
-    /* footer link hover */
-    .footer-link:hover { color: var(--tan); }
-
-    /* Navbar styles */
-    .navbar.scrolled {
-      background-color: rgba(90, 62, 43, 0.95);
-      box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-    }
-
-    .navbar.scrolled .nav-link,
-    .navbar.scrolled .nav-cta,
-    .navbar.scrolled .logo-text {
-      color: white !important;
-    }
-
-    .navbar.scrolled .hamburger span {
-      background-color: white;
-    }
-
-    @media (max-width: 768px) {
-      .navbar.scrolled .nav-links {
-        background-color: rgba(90, 62, 43, 0.95);
-      }
-      .navbar.scrolled .nav-links a {
-        color: white !important;
-      }
-    }
-
-    .hamburger {
-      display: none;
-      cursor: pointer;
-    }
-    .hamburger span {
-      display: block;
-      width: 25px;
-      height: 2px;
-      background-color: var(--deep-brown);
-      margin: 5px 0;
-      transition: all 0.3s ease;
-    }
-    .nav-links {
-      display: flex;
-      transition: all 0.3s ease;
-    }
-    @media (max-width: 768px) {
-      .hamburger {
-        display: block;
-      }
-      .nav-links {
-        position: fixed;
-        top: 70px;
-        left: -100%;
-        width: 100%;
-        height: calc(100vh - 70px);
-        background-color: var(--warm-cream);
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 0;
-        transition: all 0.3s ease;
-      }
-      .nav-links.active {
-        left: 0;
-      }
-      .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-      }
-      .hamburger.active span:nth-child(2) {
-        opacity: 0;
-      }
-      .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -5px);
-      }
+    .hamburger{display:none;cursor:pointer;}
+    .hamburger span{display:block;width:25px;height:2px;background-color:var(--deep-brown);margin:5px 0;transition:all 0.3s ease;}
+    .nav-links{display:flex;transition:all 0.3s ease;}
+    @media(max-width:768px){
+      .hamburger{display:block;}
+      .nav-links{position:fixed;top:70px;left:-100%;width:100%;height:calc(100vh - 70px);background-color:var(--warm-cream);flex-direction:column;align-items:center;padding:20px 0;transition:all 0.3s ease;}
+      .nav-links.active{left:0;}
+      .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+      .hamburger.active span:nth-child(2){opacity:0;}
+      .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
     }
   </style>
 </head>
 <body class="body-font bg-[color:var(--bg-cream)] leading-relaxed">
+
 <!-- Navbar -->
 <nav class="navbar fixed w-full z-50 py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)]">
   <div class="max-w-6xl mx-auto flex justify-between items-center">
-    
-    <!-- Logo + Brand Name -->
     <a href="index.html" class="flex items-center space-x-3">
       <img src="./images/logo.jpg" alt="Lumos Book Tours Logo" class="h-10 w-auto object-contain">
       <span class="title-font text-xl font-bold text-[color:var(--deep-brown)] logo-text">Lumos Book Tours</span>
     </a>
-    
-    <!-- Hamburger Menu Icon -->
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    
-    <!-- Navigation Links -->
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     <div class="nav-links" id="navLinks">
-      <a href="index.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Home</a>
-      <!-- <a href="index.html#about" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a> -->
-      <!-- <a href="index.html#services" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a> -->
-      <!-- <a href="packages.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a> -->
-      <a href="index.html#bookstagram-signup" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
-      <a href="policy.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
-      <!-- <a href="index.html#contact" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a> -->
-      <!-- <a href="packages.html" class="ml-4 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a> -->
+      <a href="index.html#about"       class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
+      <a href="index.html#services"    class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
+      <a href="booktours.html"        class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Book Tours</a>
+      <a href="pa-support.html"        class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">PA Support</a>
+      <a href="packages.html"          class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
+      <a href="index.html#bookstagram" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
+      <a href="policy.html"            class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
+      <a href="index.html#contact"     class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
+      <a href="packages.html"          class="ml-2 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
     </div>
   </div>
 </nav>
 
-  <!-- HERO -->
-  <header class="min-h-[40vh] flex items-center justify-center relative pt-24 pb-12 px-6" style="background-color: var(--warm-cream);">
-    <div class="max-w-4xl mx-auto text-center">
-      <h1 class="title-font text-4xl md:text-5xl font-bold mb-4">Tour Packages</h1>
-      <p class="text-lg text-[color:var(--muted)] max-w-2xl mx-auto">
-        Choose the perfect package to showcase your book and connect with readers
-      </p>
-    </div>
-  </header>
+<!-- HERO -->
+<header class="min-h-[40vh] flex items-center justify-center relative pt-24 pb-12 px-6" style="background-color:var(--warm-cream);">
+  <div class="max-w-4xl mx-auto text-center">
+    <h1 class="title-font text-4xl md:text-5xl font-bold mb-4">Tour Packages</h1>
+    <p class="text-lg text-[color:var(--muted)] max-w-2xl mx-auto">Choose the perfect package to showcase your book and connect with readers</p>
+  </div>
+</header>
 
-  <!-- PACKAGES CONTENT -->
-  <section class="py-16 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <div class="text-center mb-12">
-        <h2 class="title-font text-3xl md:text-4xl font-bold mb-4">Services & Pricing</h2>
-        <p class="text-lg text-[color:var(--muted)] max-w-3xl mx-auto">
-          Helping authors connect with readers through engaging tours & promos
-        </p>
-      </div>
-    
-<!-- RELEASE DAY PROMO SECTION -->
-<div class="mb-16">
-  <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Release Day Promo</h3>
-
-  <!-- Desktop Layout - 3 Cards (Hidden on mobile) -->
-  <div class="hidden md:grid md:grid-cols-3 gap-8">
-    <!-- Basic -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Basic</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>5 hosts</li>
-        <li>Reels + stories</li>
-      </ul>
-      <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Basic
-      </a>
+<!-- PACKAGES CONTENT -->
+<section class="py-16 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <div class="text-center mb-12">
+      <h2 class="title-font text-3xl md:text-4xl font-bold mb-4">Services & Pricing</h2>
+      <p class="text-lg text-[color:var(--muted)] max-w-3xl mx-auto">Helping authors connect with readers through engaging tours & promos</p>
     </div>
 
-    <!-- Standard -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Standard</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $120
+    <!-- RELEASE DAY PROMO -->
+    <div class="mb-16">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Release Day Promo</h3>
+      <div class="hidden md:grid md:grid-cols-3 gap-8">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Basic</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>5 hosts</li><li>Reels + stories</li></ul>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726" class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">Choose Basic</a>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Standard</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$120</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>10+ hosts</li><li>Edits + promo</li></ul>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726" class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">Choose Standard</a>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Premium</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$180</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>15+ hosts</li><li>Cinematic edits</li><li>Extended hype</li></ul>
+          <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726" class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">Choose Premium</a>
+        </div>
       </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>10+ hosts</li>
-        <li>Edits + promo</li>
-      </ul>
-      <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Standard
-      </a>
+      <div class="block md:hidden">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-4">Release Day Blitz</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80 - $180</div>
+          <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Basic</span><div class="text-xs">5 hosts • Reels + stories</div></div><span>$80</span></div>
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Standard</span><div class="text-xs">10+ hosts • Edits + promo</div></div><span>$120</span></div>
+            <div class="flex justify-between items-center pb-2"><div class="text-left"><span class="font-medium">Premium</span><div class="text-xs">15+ hosts • Cinematic edits</div></div><span>$180</span></div>
+          </div>
+        </div>
+      </div>
     </div>
 
-    <!-- Premium -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $180
+    <!-- BOOK TOURS -->
+    <div class="mb-16">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Book Tours (Bookstagram)</h3>
+      <div class="hidden md:grid md:grid-cols-3 gap-8">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Basic Tour</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$99</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>5-7 reviewers</li><li>7-day tour</li><li>ARC handling + promo</li><li>Graphics</li></ul>
+        </div>
+        <div class="relative border-2 border-[rgba(212,163,115,0.12)] rounded-2xl p-8 text-center shadow-lg flex flex-col h-full" style="background:linear-gradient(180deg,#fffaf5,#fff9f2);">
+          <div class="absolute -top-4 left-1/2 -translate-x-1/2"><span class="px-4 py-1 rounded-full text-sm font-semibold" style="background:var(--tan);color:white;">POPULAR</span></div>
+          <h4 class="title-font font-bold text-2xl mt-6 mb-4">Standard Tour</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$150</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>10+ reviewers</li><li>10-day tour</li><li>ARC + 1 teaser reel</li><li>Graphics & bookTok reels</li><li>Promotion on all Lumos platforms</li></ul>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Premium Tour</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$300</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>15+ reviewers</li><li>14-day tour</li><li>ARC + teaser & trailer</li><li>Interview & spotlight</li><li>Tour end analytics report</li><li>Media kit + promo</li></ul>
+        </div>
       </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>15+ hosts</li>
-        <li>Cinematic edits</li>
-        <li>Extended hype</li>
-      </ul>
-      <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Premium
-      </a>
+      <div class="md:hidden">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-4">Book Tours</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$99 - $300</div>
+          <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Basic Tour</span><div class="text-xs">5-7 reviewers • 7-day tour</div></div><span>$99</span></div>
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Standard Tour</span><div class="text-xs">10+ reviewers • 10-day tour</div></div><span>$150</span></div>
+            <div class="flex justify-between items-center pb-2"><div class="text-left"><span class="font-medium">Premium Tour</span><div class="text-xs">15+ reviewers • 14-day tour</div></div><span>$300</span></div>
+          </div>
+        </div>
+      </div>
+      <div class="text-center mt-6">
+        <a href="book-tours.html" class="text-sm font-semibold text-[color:var(--deep-brown)] underline hover:text-[color:var(--tan)] transition">Full Book Tour details & FAQs →</a>
+      </div>
+    </div>
+
+    <!-- GOODREADS TOURS -->
+    <div class="mb-16">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Goodreads Tours</h3>
+      <div class="hidden md:grid md:grid-cols-3 gap-8">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Basic</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>5–7 hosts + reviews</li></ul>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Standard</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$120</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>10+ hosts</li><li>List adds + promo</li></ul>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Premium</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$200</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>15+ hosts</li><li>Lists + daily updates</li><li>Graphics</li></ul>
+        </div>
+      </div>
+      <div class="md:hidden">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-4">Goodreads Tours</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80 - $200</div>
+          <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><span class="font-medium">Basic</span><span>$80</span></div>
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><span class="font-medium">Standard</span><span>$120</span></div>
+            <div class="flex justify-between items-center pb-2"><span class="font-medium">Premium</span><span>$200</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- COVER REVEAL TOURS -->
+    <div class="mb-16">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Cover Reveal Tours</h3>
+      <div class="hidden md:grid md:grid-cols-3 gap-8">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Basic</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>5+ hosts</li><li>Custom graphic</li></ul>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Standard</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$120</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>10+ hosts</li><li>Full graphics set</li></ul>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Premium</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$180</div>
+          <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow"><li>15+ hosts</li><li>Giveaway management</li><li>Full promo</li></ul>
+        </div>
+      </div>
+      <div class="md:hidden">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-4">Cover Reveal Tours</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$80 - $180</div>
+          <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Basic</span><div class="text-xs">5+ hosts • Custom graphic</div></div><span>$80</span></div>
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Standard</span><div class="text-xs">10+ hosts • Full graphics set</div></div><span>$120</span></div>
+            <div class="flex justify-between items-center pb-2"><div class="text-left"><span class="font-medium">Premium</span><div class="text-xs">15+ hosts • Giveaway management</div></div><span>$180</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- BOOK YOUR TOUR CTA -->
+    <section class="py-10 px-6 bg-[color:var(--warm-cream)] rounded-2xl mb-16">
+      <div class="max-w-4xl mx-auto text-center">
+        <h2 class="title-font text-3xl md:text-4xl font-bold mb-4">Ready to Book Your Tour?</h2>
+        <br>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
+           class="inline-block px-8 py-3 rounded-full text-lg font-medium text-white"
+           style="background:var(--deep-brown);">Book your Tour now</a>
+      </div>
+    </section>
+
+    <!-- CUSTOM VIDEO PROMOS -->
+    <div class="mb-16">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Custom Video Promos</h3>
+      <div class="hidden md:grid md:grid-cols-3 gap-8">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Reels & Edits</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">From $80</div>
+          <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">Custom video content for your book promotion</p>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Cinematic Reveal Reel</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$150+</div>
+          <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">High-quality cinematic reveal for your book cover or special announcement</p>
+        </div>
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
+          <h4 class="title-font font-bold text-2xl mb-4">Premium Trailer</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">$250+</div>
+          <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">Professional book trailer with custom graphics, music, and effects</p>
+        </div>
+      </div>
+      <div class="block md:hidden">
+        <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
+          <h4 class="title-font font-bold text-2xl mb-4">Custom Video Promos</h4>
+          <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">From $80</div>
+          <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Reels & Edits</span><div class="text-xs">Custom video content</div></div><span>From $80</span></div>
+            <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3"><div class="text-left"><span class="font-medium">Cinematic Reveal</span><div class="text-xs">High-quality cinematic reveal</div></div><span>$150+</span></div>
+            <div class="flex justify-between items-center pb-2"><div class="text-left"><span class="font-medium">Premium Trailer</span><div class="text-xs">Professional book trailer</div></div><span>$250+</span></div>
+          </div>
+          <a href="mailto:lumosbooktours@gmail.com" class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">Get Quote</a>
+        </div>
+      </div>
+      <div class="text-center mt-6">
+        <a href="pa-support.html" class="text-sm font-semibold text-[color:var(--deep-brown)] underline hover:text-[color:var(--tan)] transition">View PA & Marketing Support packages →</a>
+      </div>
+    </div>
+
+    <!-- ADD-ONS -->
+    <div class="bg-[color:var(--warm-cream)] rounded-2xl p-8 text-center">
+      <h3 class="title-font text-2xl md:text-3xl font-bold mb-4">Add-ons & Customization</h3>
+      <p class="text-lg text-[color:var(--muted)] mb-6">Add-ons are available with all packages. Each package can also be customized to fit your preferences.</p>
+      <p class="text-sm text-[color:var(--muted)]">For more details or any queries, please email us or fill out the Author Booking Form — we'll get back to you within 24 hours.</p>
     </div>
   </div>
+</section>
 
-  <!-- Mobile Layout - Single Summary Card (Hidden on desktop) -->
-  <div class="block md:hidden">
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Release Day Blitz</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80 - $180
-      </div>
-      <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Basic</span>
-            <div class="text-xs">5 hosts • Reels + stories</div>
-          </div>
-          <span>$80</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Standard</span>
-            <div class="text-xs">10+ hosts • Edits + promo</div>
-          </div>
-          <span>$120</span>
-        </div>
-        <div class="flex justify-between items-center pb-2">
-          <div class="text-left">
-            <span class="font-medium">Premium</span>
-            <div class="text-xs">15+ hosts • Cinematic edits</div>
-          </div>
-          <span>$180</span>
-        </div>
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6">
-        Packages with 5-15+ hosts, reels, edits, stories, cinematic content, and promotional support.
-      </p>
-      <!-- <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         View All Options
-      </a> -->
+<!-- Footer -->
+<footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+      <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2">
+      <p class="text-sm text-[color:rgba(255,255,255,0.85)] italic">where stories shine brighter</p>
     </div>
+    <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
+      <a href="index.html"             class="text-sm footer-link">Home</a>
+      <a href="index.html#services"    class="text-sm footer-link">Services</a>
+      <a href="book-tours.html"        class="text-sm footer-link">Book Tours</a>
+      <a href="pa-support.html"        class="text-sm footer-link">PA Support</a>
+      <a href="packages.html"          class="text-sm footer-link">Packages</a>
+      <a href="index.html#bookstagram" class="text-sm footer-link">Become a Tour Host</a>
+      <a href="policy.html"            class="text-sm footer-link">Policy</a>
+      <a href="index.html#contact"     class="text-sm footer-link">Contact</a>
+    </nav>
   </div>
-</div>
+  <div class="text-center mt-6 text-sm text-[color:rgba(255,255,255,0.7)]">&copy; <span id="year"></span> Lumos Book Tours. All rights reserved.</div>
+</footer>
 
-<!-- BOOK TOURS SECTION -->
-<div class="mb-16">
-  <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center flex items-center justify-center gap-2">
-    <!-- <svg class="w-8 h-8" viewBox="0 0 24 24" fill="none">
-      <path class="icon-stroke" d="M3 6h12v12H3z"/><path class="icon-stroke" d="M7 6c1.5 1.5 3 1.5 4.5 0"/>
-    </svg> -->
-    Book Tours (Bookstagram)
-  </h3>
-
-  <!-- Desktop Layout - 3 Cards -->
-  <div class="hidden md:grid md:grid-cols-3 gap-8">
-    <!-- Basic Tour -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Basic Tour</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $99
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>5-7 reviewers</li>
-        <li>7-day tour</li>
-        <li>ARC handling + promo</li>
-        <li>Graphics</li>
-      </ul>
-      <!-- <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Basic
-      </a> -->
-    </div>
-
-    <!-- Standard Tour -->
-    <div class="relative border-2 border-[rgba(212,163,115,0.12)] rounded-2xl p-8 text-center shadow-lg flex flex-col h-full" style="background:linear-gradient(180deg, #fffaf5, #fff9f2);">
-      <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-        <span class="px-4 py-1 rounded-full text-sm font-semibold" style="background:var(--tan); color: white;">POPULAR</span>
-      </div>
-      <h4 class="title-font font-bold text-2xl mt-6 mb-4 text-[color:var(--deep-brown)]">Standard Tour</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $150
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>10+ reviewers</li>
-        <li>10-day tour</li>
-        <li>ARC + 1 teaser reel</li>
-        <li>Graphics & bookTok reels</li>
-        <li>Promotion on all Lumos platforms</li>
-      </ul>
-      <!-- <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium" style="background:var(--deep-brown); color:white;">
-         Choose Standard
-      </a> -->
-    </div>
-
-    <!-- Premium Tour -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium Tour</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $300
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>15+ reviewers</li>
-        <li>14-day tour</li>
-        <li>ARC + teaser & trailer</li>
-        <li>Interview & spotlight</li>
-        <li>Tour end analytics report</li>
-        <li>Media kit + promo</li>
-      </ul>
-      <!-- <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Premium
-      </a> -->
-    </div>
-  </div>
-
-  <!-- Mobile Layout - Single Summary Card -->
-  <div class="md:hidden">
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Book Tours</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $99 - $300
-      </div>
-      <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Basic Tour</span>
-            <div class="text-xs">5-7 reviewers • 7-day tour</div>
-          </div>
-          <span>$99</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Standard Tour</span>
-            <div class="text-xs">10+ reviewers • 10-day tour</div>
-          </div>
-          <span>$150</span>
-        </div>
-        <div class="flex justify-between items-center pb-2">
-          <div class="text-left">
-            <span class="font-medium">Premium Tour</span>
-            <div class="text-xs">15+ reviewers • 14-day tour</div>
-          </div>
-          <span>$300</span>
-        </div>
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6">
-        Packages with 5-15+ reviewers, 7-14 day tours, ARC handling, graphics, reels, and promotional support.
-      </p>
-      <!-- <a href="#book-tour-form"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         View All Options
-      </a> -->
-    </div>
-  </div>
-</div>
-
-     <!-- GOODREADS TOURS SECTION -->
-<div class="mb-16">
-  <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Goodreads Tours</h3>
-
-  <!-- Desktop Layout - 3 Cards -->
-  <div class="hidden md:grid md:grid-cols-3 gap-8">
-    <!-- Basic -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Basic</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>5–7 hosts + reviews</li>
-      </ul>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Basic
-      </a> -->
-    </div>
-
-    <!-- Standard -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Standard</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $120
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>10+ hosts</li>
-        <li>List adds + promo</li>
-      </ul>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Standard
-      </a> -->
-    </div>
-
-    <!-- Premium -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $200
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>15+ hosts</li>
-        <li>Lists + daily updates</li>
-        <li>Graphics</li>
-      </ul>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Premium
-      </a> -->
-    </div>
-  </div>
-
-  <!-- Mobile Layout - Single Summary Card -->
-  <div class="md:hidden">
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Goodreads Tours</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80 - $200
-      </div>
-      <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <span class="font-medium">Basic</span>
-          <span>$80</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <span class="font-medium">Standard</span>
-          <span>$120</span>
-        </div>
-        <div class="flex justify-between items-center pb-2">
-          <span class="font-medium">Premium</span>
-          <span>$200</span>
-        </div>
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6">
-        Packages with 5-15+ hosts, reviews, list additions, and promotional support.
-      </p>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         View All Options
-      </a> -->
-    </div>
-  </div>
-</div>
-
-<!-- COVER REVEAL TOURS SECTION -->
-<div class="mb-16">
-  <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Cover Reveal Tours</h3>
-
-  <!-- Desktop Layout - 3 Cards -->
-  <div class="hidden md:grid md:grid-cols-3 gap-8">
-    <!-- Basic -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Basic</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>5+ hosts</li>
-        <li>Custom graphic</li>
-      </ul>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Basic
-      </a> -->
-    </div>
-
-    <!-- Standard -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Standard</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $120
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>10+ hosts</li>
-        <li>Full graphics set</li>
-      </ul>
-      <!-- <a href="#https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Standard
-      </a> -->
-    </div>
-
-    <!-- Premium -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $180
-      </div>
-      <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        <li>15+ hosts</li>
-        <li>Giveaway management</li>
-        <li>Full promo</li>
-      </ul>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Choose Premium
-      </a> -->
-    </div>
-  </div>
-
-  <!-- Mobile Layout - Single Summary Card -->
-  <div class="md:hidden">
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Cover Reveal Tours</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $80 - $180
-      </div>
-      <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Basic</span>
-            <div class="text-xs">5+ hosts • Custom graphic</div>
-          </div>
-          <span>$80</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Standard</span>
-            <div class="text-xs">10+ hosts • Full graphics set</div>
-          </div>
-          <span>$120</span>
-        </div>
-        <div class="flex justify-between items-center pb-2">
-          <div class="text-left">
-            <span class="font-medium">Premium</span>
-            <div class="text-xs">15+ hosts • Giveaway management</div>
-          </div>
-          <span>$180</span>
-        </div>
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6">
-        Packages with 5-15+ hosts, custom graphics, giveaway management, and promotional support.
-      </p>
-      <!-- <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         View All Options
-      </a> -->
-    </div>
-  </div>
-</div>
-<br>
-<section class="py-10 px-6 bg-[color:var(--warm-cream)]">
-    <div class="max-w-4xl mx-auto text-center">
-      <h2 class="title-font text-3xl md:text-4xl font-bold mb-4">Ready to Book Your Tour?</h2>
-      <br>
-      <p cass="text-[color:var(--muted)] mb-8">Let's work together to make your book tour magical.</p>
-      <br>
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-         class="inline-block px-8 py-3 rounded-full text-lg font-medium"
-         style="background:var(--deep-brown); color:white;">
-         Book your Tour now
-      </a>
-    </div>
-  </section>
-  <br><br>
-<!-- CUSTOM VIDEO PROMOS SECTION -->
-<div class="mb-16">
-  <h3 class="title-font text-2xl md:text-3xl font-bold mb-8 text-center">Custom Video Promos</h3>
-
-  <!-- Desktop Layout - 3 Cards (Hidden on mobile) -->
-  <div class="hidden md:grid md:grid-cols-3 gap-8">
-    <!-- Reels & Edits -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Reels & Edits</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        From $80
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        Custom video content for your book promotion
-      </p>
-      <!-- <a href="mailto:lumosbooktours@gmail.com?subject=Reels%20Quote%20Request&body=Please%20tell%20us%20more%20about%20your%20requirements%20for%20custom%20reels%20and%20edits"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Get Quote
-      </a> -->
-    </div>
-
-    <!-- Cinematic Reveal Reel -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Cinematic Reveal Reel</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $150+
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        High-quality cinematic reveal for your book cover or special announcement
-      </p>
-      <!-- <a href="mailto:lumosbooktours@gmail.com?subject=Cinematic%20Reveal%20Quote%20Request&body=Please%20tell%20us%20more%20about%20your%20requirements%20for%20a%20cinematic%20reveal%20reel"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Get Quote
-      </a> -->
-    </div>
-
-    <!-- Premium Trailer -->
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col h-full">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium Trailer</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        $250+
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6 flex-grow">
-        Professional book trailer with custom graphics, music, and effects
-      </p>
-      <!-- <a href="mailto:lumosbooktours@gmail.com?subject=Premium%20Trailer%20Quote%20Request&body=Please%20tell%20us%20more%20about%20your%20requirements%20for%20a%20premium%20book%20trailer"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Get Quote
-      </a> -->
-    </div>
-  </div>
-
-  <!-- Mobile Layout - Single Summary Card (Hidden on desktop) -->
-  <div class="block md:hidden">
-    <div class="card-cream rounded-2xl p-8 text-center shadow-sm">
-      <h4 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Custom Video Promos</h4>
-      <div class="text-[color:var(--deep-brown)] font-bold text-xl mb-6">
-        From $80
-      </div>
-      <div class="text-sm text-[color:var(--muted)] mb-6 space-y-4">
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Reels & Edits</span>
-            <div class="text-xs">Custom video content</div>
-          </div>
-          <span>From $80</span>
-        </div>
-        <div class="flex justify-between items-center border-b border-[color:var(--muted)] border-opacity-20 pb-3">
-          <div class="text-left">
-            <span class="font-medium">Cinematic Reveal</span>
-            <div class="text-xs">High-quality cinematic reveal</div>
-          </div>
-          <span>$150+</span>
-        </div>
-        <div class="flex justify-between items-center pb-2">
-          <div class="text-left">
-            <span class="font-medium">Premium Trailer</span>
-            <div class="text-xs">Professional book trailer</div>
-          </div>
-          <span>$250+</span>
-        </div>
-      </div>
-      <p class="text-sm text-[color:var(--muted)] mb-6">
-        Custom video content including reels, edits, cinematic reveals, and premium trailers for your book promotion.
-      </p>
-      <a href="mailto:lumosbooktours@gmail.com"
-         class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Get Quote
-      </a>
-    </div>
-  </div>
-</div>
-
-
-      <!-- ADD-ONS & CUSTOMIZATION -->
-      <div class="bg-[color:var(--warm-cream)] rounded-2xl p-8 text-center">
-        <h3 class="title-font text-2xl md:text-3xl font-bold mb-4">Add-ons & Customization</h3>
-        <p class="text-lg text-[color:var(--muted)] mb-6">
-          Add-ons are available with all packages. Each package can also be customized to fit your preferences.
-        </p>
-        <p class="text-sm text-[color:var(--muted)]">
-          For more details or any queries, please email us or fill out the Author Booking Form — we'll get back to you within 24 hours.
-        </p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
-    <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-      
-      <!-- Logo & tagline -->
-      <div class="flex flex-col items-center md:items-start text-center md:text-left">
-        <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2"> 
-        <p class="text-sm text-[color:rgba(255,255,255,0.85)] italic">
-          where stories shine brighter
-        </p>
-      </div>
-
-      <!-- Navigation -->
-      <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
-        <a href="index.html" class="text-sm footer-link">Home</a>
-        <a href="index.html#services" class="text-sm footer-link">Services</a>
-        <a href="packages.html" class="text-sm footer-link">Packages</a>
-        <a href="index.html#bookstagram-signup" class="text-sm footer-link">Become a Tour Host</a>
-        <a href="policy.html" class="text-sm footer-link">Policy</a>
-        <a href="index.html#contact" class="text-sm footer-link">Contact</a>
-      </nav>
-    </div>
-
-    <!-- Copyright -->
-    <div class="text-center mt-6 text-sm text-[color:rgba(255,255,255,0.7)]">
-      &copy; <span id="year"></span> Lumos Book Tours. All rights reserved.
-    </div>
-  </footer>
-
-  <script>
-    // set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
-    
-    // Navbar functionality
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
-    });
-    
-    // Close mobile menu when clicking a link
-    document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-      });
-    });
-    
-    // Change navbar style on scroll
-    window.addEventListener('scroll', () => {
-      const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
-  </script>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+  document.querySelectorAll('#navLinks a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }); });
+  window.addEventListener('scroll', () => { document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50); });
+</script>
 </body>
 </html>

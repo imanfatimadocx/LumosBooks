@@ -3,15 +3,10 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-   <link rel="icon" type="image/png" href="./images/logo.jpg">
+  <link rel="icon" type="image/png" href="./images/logo.jpg">
   <title>Lumos Book Tours</title>
-
-  <!-- Tailwind CDN -->
   <script src="https://cdn.tailwindcss.com"></script>
-
-  <!-- Fonts -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
-
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
     :root{
       --bg-cream: #f6f1e7;
@@ -21,635 +16,365 @@
       --tan: #d4a373;
       --muted: #8b7565;
     }
-
     html,body { height: 100%; }
-
-
     .hero-bg {
-  background-image: linear-gradient(
-      180deg, 
-      rgba(8, 5, 0, 0.6), /* darker brown with more opacity */
-      rgba(47, 33, 6, 0.6) /* beige with more opacity */
-    ), url('./images/5.jpg');
-  background-size: cover;
-  background-position: center;
-  background-repeat: no-repeat;
-}
-
-    /* Glass card look for hero text */
-    .hero-card {
-      background: rgba(255,250,245,0.7);
-      backdrop-filter: blur(4px);
-      border: 1px solid rgba(90,62,43,0.06);
+      background-image: linear-gradient(180deg, rgba(8,5,0,0.6), rgba(47,33,6,0.6)), url('./images/5.jpg');
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat;
     }
-
-    /* Styled headings */
+    .hero-card { background: rgba(255,250,245,0.7); backdrop-filter: blur(4px); border: 1px solid rgba(90,62,43,0.06); }
     .title-font { font-family: 'Playfair Display', serif; color: var(--deep-brown); letter-spacing: 0.6px; }
-    .body-font { font-family: 'Poppins', sans-serif; color: var(--dark-text); }
-
-    /* Organic icon stroke */
+    .body-font  { font-family: 'Poppins', sans-serif; color: var(--dark-text); }
     .icon-stroke { stroke: var(--deep-brown); stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; fill: none; }
-
-    /* small decorative leaf in corners */
-    .leaf-deco { position: absolute; opacity: 0.85; transform: rotate(-12deg); }
-
-    /* cards */
     .card-cream { background: linear-gradient(180deg, rgba(255,255,255,0.95), var(--warm-cream)); border: 1px solid rgba(90,62,43,0.06); }
-
-    /* footer link hover */
     .footer-link:hover { color: var(--tan); }
-
-    /* responsive hero text sizing fallback */
-    @media (min-width: 1280px) {
-      .hero-title { font-size: 4.25rem; line-height: 1; }
-    }
-    
-    /* Navbar styles */
-    /* When navbar is scrolled */
-.navbar.scrolled {
-  background-color: rgba(90, 62, 43, 0.95);
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-}
-
-/* Change link, button, and logo colors */
-.navbar.scrolled .nav-link,
-.navbar.scrolled .nav-cta,
-.navbar.scrolled .logo-text {
-  color: white !important;
-}
-
-/* Make hamburger icon lines white when scrolled */
-.navbar.scrolled .hamburger span {
-  background-color: white;
-}
-
-/* ✅ Fix for mobile menu text when scrolled */
-@media (max-width: 768px) {
-  .navbar.scrolled .nav-links {
-    background-color: rgba(90, 62, 43, 0.95); /* match navbar */
-  }
-  .navbar.scrolled .nav-links a {
-    color: white !important;
-  }
-}
-
-    .hamburger {
-      display: none;
-      cursor: pointer;
-    }
-    .hamburger span {
-      display: block;
-      width: 25px;
-      height: 2px;
-      background-color: var(--deep-brown);
-      margin: 5px 0;
-      transition: all 0.3s ease;
-    }
-    .nav-links {
-      display: flex;
-      transition: all 0.3s ease;
-    }
+    @media (min-width: 1280px) { .hero-title { font-size: 4.25rem; line-height: 1; } }
+    .navbar.scrolled { background-color: rgba(90,62,43,0.95); box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+    .navbar.scrolled .nav-link,
+    .navbar.scrolled .nav-cta,
+    .navbar.scrolled .logo-text { color: white !important; }
+    .navbar.scrolled .hamburger span { background-color: white; }
     @media (max-width: 768px) {
-      .hamburger {
-        display: block;
-      }
-      /* Add this if you don’t already have Tailwind line-clamp plugin */
-    .line-clamp-3 {
-    display: -webkit-box;
-    -webkit-line-clamp: 3; 
-    -webkit-box-orient: vertical;  
-    overflow: hidden;
-}
-
-      .nav-links {
-        position: fixed;
-        top: 70px;
-        left: -100%;
-        width: 100%;
-        height: calc(100vh - 70px);
-        background-color: var(--warm-cream);
-        flex-direction: column;
-        align-items: center;
-        padding: 20px 0;
-        transition: all 0.3s ease;
-      }
-      .nav-links.active {
-        left: 0;
-      }
-      .hamburger.active span:nth-child(1) {
-        transform: rotate(45deg) translate(5px, 5px);
-      }
-      .hamburger.active span:nth-child(2) {
-        opacity: 0;
-      }
-      .hamburger.active span:nth-child(3) {
-        transform: rotate(-45deg) translate(5px, -5px);
-      }
+      .navbar.scrolled .nav-links { background-color: rgba(90,62,43,0.95); }
+      .navbar.scrolled .nav-links a { color: white !important; }
+      .line-clamp-3 { display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; }
+    }
+    .hamburger { display: none; cursor: pointer; }
+    .hamburger span { display: block; width: 25px; height: 2px; background-color: var(--deep-brown); margin: 5px 0; transition: all 0.3s ease; }
+    .nav-links { display: flex; transition: all 0.3s ease; }
+    @media (max-width: 768px) {
+      .hamburger { display: block; }
+      .nav-links { position:fixed; top:70px; left:-100%; width:100%; height:calc(100vh - 70px); background-color:var(--warm-cream); flex-direction:column; align-items:center; padding:20px 0; transition:all 0.3s ease; }
+      .nav-links.active { left: 0; }
+      .hamburger.active span:nth-child(1) { transform: rotate(45deg) translate(5px,5px); }
+      .hamburger.active span:nth-child(2) { opacity: 0; }
+      .hamburger.active span:nth-child(3) { transform: rotate(-45deg) translate(5px,-5px); }
     }
   </style>
 </head>
 <body class="body-font bg-[color:var(--bg-cream)] leading-relaxed">
+
 <!-- Navbar -->
 <nav class="navbar fixed w-full z-50 py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)]">
   <div class="max-w-6xl mx-auto flex justify-between items-center">
-    
-    <!-- Logo + Brand Name -->
     <a href="index.html" class="flex items-center space-x-3">
       <img src="./images/logo.jpg" alt="Lumos Book Tours Logo" class="h-10 w-auto object-contain">
       <span class="title-font text-xl font-bold text-[color:var(--deep-brown)] logo-text">Lumos Book Tours</span>
     </a>
-    
-    <!-- Hamburger Menu Icon -->
-    <div class="hamburger" id="hamburger">
-      <span></span>
-      <span></span>
-      <span></span>
-    </div>
-    
-    <!-- Navigation Links -->
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
     <div class="nav-links" id="navLinks">
-      <!-- <a href="index.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Home</a> -->
-      <a href="index.html#about" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
-      <a href="index.html#services" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
-      <a href="packages.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
-      <a href="index.html#bookstagram" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
-      <a href="policy.html" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
-      <a href="index.html#contact" class="px-4 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
-      <a href="packages.html" class="ml-4 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
+      <a href="#about"           class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
+      <a href="#services"        class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
+      <a href="booktours.html"  class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Book Tours</a>
+      <a href="pa-support.html"  class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">PA Support</a>
+      <a href="packages.html"    class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Packages</a>
+      <a href="#bookstagram"     class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Become a Tour Host</a>
+      <a href="policy.html"      class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
+      <a href="#contact"         class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
+      <a href="packages.html"    class="ml-2 px-4 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition nav-cta">Get Started</a>
     </div>
   </div>
 </nav>
 
-
-  <!-- HERO -->
-  <header class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
-    <div class="w-full max-w-5xl px-6 py-28">
-      <div class="mx-auto hero-card rounded-3xl p-10 md:p-16 shadow-lg flex flex-col items-center text-center">
-        <h1 class="title-font hero-title text-4xl md:text-5xl font-bold mb-4">Welcome to Lumos Book Tours</h1>
-        <p class="text-base md:text-lg mb-6 italic text-[color:var(--muted)]">where stories shine brighter</p>
-
-        <p class="max-w-3xl text-[16px] md:text-[18px] mb-8 text-[color:var(--dark-text)]">
-   We help indie authors bring their books to life through creative,    engaging and well-organized virtual tours.
-From captivating reviews to interactive events, Lumos connects your book with passionate readers worldwide.
-        </p>
-
-        <div class="flex gap-4 flex-col sm:flex-row">
-          <a href="#services" class="inline-block px-8 py-3 rounded-full font-medium text-sm shadow-sm"
-             style="background: linear-gradient(90deg,var(--deep-brown), #6a4a3a); color: #fff;">Our Services</a>
-          <a href="packages.html" class="inline-block px-8 py-3 rounded-full font-medium text-sm border-2 border-[color:var(--tan)] text-[color:var(--deep-brown)] bg-white/80">Tour Packages</a>
-        </div>
-      </div>
-    </div>
-  </header>
-
-  <!-- ABOUT -->
-  <section id="about" class="py-20 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-8">About Lumos Book Tours</h2>
-
-      <div class="grid md:grid-cols-2 gap-10 items-start">
-        <div class="space-y-6 text-[color:var(--dark-text)]">
-          <p class="text-lg">
-            Lumos Book Tours is dedicated to supporting indie authors with tailored, affordable promotional services that truly make an impact. We specialize in virtual book tours, ARC promotions and social media campaigns that connect your book with engaged readers and reviewers worldwide.
-          </p>
-        </div>
-
-        <div class="space-y-6 text-[color:var(--dark-text)]">
-          <p class="text-lg">
-            Our goal is to make book promotion accessible,so every author, regardless of budget, can gain visibility, credibility, and reader reach. At Lumos, we believe in quality over quantity, genuine connections, and delivering results without overwhelming costs. Let us help you shine.
-          </p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- Why Choose + Divider -->
-  <section class="bg-[color:var(--warm-cream)] py-16 px-6">
-    <div class="max-w-6xl mx-auto">
-      <h3 class="title-font text-3xl md:text-4xl font-bold text-center mb-10">Why Lumos Book Tours?</h3>
-
-      <div class="grid md:grid-cols-3 gap-8">
-        <div class="p-6 card-cream rounded-2xl shadow-sm">
-          <div class="flex items-start gap-4">
-            <!-- organic placeholder icon -->
-            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 12c4-4 6-4 9-3 3 1 4 4 7 4"/></svg>
-            <div>
-              <h4 class="title-font font-semibold text-lg mb-1">We take care of promotion </h4>
-              <p class="text-sm text-[color:var(--muted)]">As a writer, your energy belongs in creating great stories,not in navigating endless promotion. At Lumos, we handle the marketing, outreach and reader engagement, so you don’t have to. Our affordable, personalized book tours help you reach real readers and grow your audience without the hefty price tag.</p>
-            </div>
-          </div>
-        </div>
-
-        <div class="p-6 card-cream rounded-2xl shadow-sm">
-          <div class="flex items-start gap-4">
-            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 19c2-3 5-6 9-6s7 3 9 6"/></svg>
-            <div>
-              <h4 class="title-font font-semibold text-lg mb-1">Tailored, affordable packages</h4>
-              <p class="text-sm text-[color:var(--muted)]">
-Lumos isn’t just a business,it’s a dream. I’m not here to build a brand, I’m here to build a community. As a passionate reader, I personally read every book I tour, creating tailored content, engaging graphics, and aesthetics that perfectly match your book’s unique vibe. Your story deserves more than promotion,it deserves a spotlight that feels like home.
-</p>
-            </div>
-          </div>
-        </div>
-         <div class="p-6 card-cream rounded-2xl shadow-sm">
-          <div class="flex items-start gap-4">
-            <!-- organic placeholder icon -->
-            <svg class="w-12 h-12" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 12c4-4 6-4 9-3 3 1 4 4 7 4"/></svg>
-            <div>
-              <h4 class="title-font font-semibold text-lg mb-1">Strategic and Professional Promotion</h4>
-              <p class="text-sm text-[color:var(--muted)]">With experience in professional editing, book promotion and social media marketing, we’ve worked with authors, indie publishers, and content creators to deliver impactful, results-driven campaigns. Whether you’re launching your debut or boosting sales for an existing release, we ensure your book gets the attention it deserves with professionalism, care, and heart..</p>
-            </div>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- curved divider -->
-    <svg class="mt-10" viewBox="0 0 1440 100" preserveAspectRatio="none">
-      <path d="M0 100 C360 0, 1080 160, 1440 60 L1440 0 L0 0 Z" fill="var(--bg-cream)"></path>
-    </svg>
-  </section>
-    <!-- TESTIMONIALS SECTION -->
-  <section id="testimonials" class="py-20 px-6 bg-white">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">What Authors Are Saying</h2>
-
-      <div class="grid md:grid-cols-3 gap-8">
-      <!-- Testimonial 1 -->
-<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
-  <div class="testimonial-text relative">
-    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-1">
-      "Hello, I'm K.loral, an indie author writing dark fantasy, and I just want to give a huge thank you to LumosBooktours. It has been such a wonderful organization to work with. I was hesitant in the beginning, but they really went above and beyond to make me comfortable. They adapted to my needs and my wishes in this tour and have been both professional and kind every single day, keeping me up to date on everything happening in my tour. They worked so hard to help me get my book out there, and I just need to let any indie author know that if they need some help, lumosbooktours will work hard for you. Be professional, easy to communicate, and just so kind every step of the way. If anyone had any doubts, they can reach out to me directly"
-    </p>
-    <button 
-      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
-      onclick="toggleText('testimonial-text-1', this)">
-      Read more
-    </button>
-  </div>
-
-  <div class="testimonial-author mt-6 flex gap-4 items-center">
-    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">KL</div>
-    <div>
-      <h4 class="title-font font-semibold">K.Loral</h4>
-      <p class="text-sm text-[color:var(--muted)]">Dark Fantasy Author</p>
-      <div class="stars">★★★★★</div>
-    </div>
-  </div>
-</div>
-
-
-        <!-- Testimonial 2 -->
-<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
-  <div class="testimonial-text relative">
-    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-2">
-     Your communication was brilliant, you kept me updated regularly and created lots of fun and interesting posts which made the tour unique. You have a great pool of reviewers, who went above and beyond in being creative with their posts. I felt it was good value for money, and would definitely use your services in the future!
-    </p>
-    <button 
-      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
-      onclick="toggleText('testimonial-text-2', this)">
-      Read more
-    </button>
-  </div>
-
-  <div class="testimonial-author mt-6 flex gap-4 items-center">
-    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">ET</div>
-    <div>
-      <h4 class="title-font font-semibold">Estelle Tudor</h4>
-      <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
-      <div class="stars">★★★★★</div>
-    </div>
-  </div>
-</div>
-
-        <!-- Testimonial 3 -->
-<div class="testimonial-card rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
-  <div class="testimonial-text relative">
-    <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-3">
-     As an Indie author I'd definitely recommend working with Lumos. I approached them for promotional content (reels) and they did not disappoint. They were super friendly, quick and incredible. In less than a week I was given what I purchased. On top of that they made sure there was enough communication for me to agree on ehsy she'd make. One more thing, she was very understanding and patient with me when it came to making overseas payment
-    </p>
-    <button 
-      class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer"
-      onclick="toggleText('testimonial-text-3', this)">
-      Read more
-    </button>
-  </div>
-
-  <div class="testimonial-author mt-6 flex gap-4 items-center">
-    <div class="bg-[color:var(--dark-text)] rounded-2xl author-avatar flex items-center justify-center text-xl text-white w-12 h-12">ED</div>
-    <div>
-      <h4 class="title-font font-semibold">E.L. Deliza</h4>
-      <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
-      <div class="stars">★★★★★</div>
-    </div>
-  </div>
-</div>
-
-  </section>
-
-  <!-- Services -->
-  <section id="services" class="py-20 px-6 bg-[color:var(--bg-cream)]">
-    <div class="max-w-6xl mx-auto">
-      <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">SERVICES WE OFFER</h2>
-
-      <div class="grid md:grid-cols-3 gap-9">
-        <!-- Service card -->
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <!-- icon: book + leaf -->
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 6h12v12H3z"/><path class="icon-stroke" d="M7 6c1.5 1.5 3 1.5 4.5 0"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Book Tours (Bookstagram)</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">Tailored campaigns with scheduled reviews, spotlights, and giveaways to elevate your book’s visibility.</p>
-        </div>
-
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <!-- icon: reveal ribbon -->
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3v10"/><path class="icon-stroke" d="M8 18l4 3 4-3"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Cover Reveals & Launches</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">Dedicated posts designed to create excitement and anticipation before your release.
-</p>
-        </div>
-
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <!-- icon: megaphone -->
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 11h4l8-5v14l-8-5H3z"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Instagram Promotions</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">Expertly crafted content, reels, and shout-outs to maximize your reach and engagement.
-</p>
-        </div>
-
-        <!-- add more service cards if needed -->
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 7h18v4H3z"/><path class="icon-stroke" d="M6 11v6"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Author Interviews & Guest Posts</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">Personal, authentic features to strengthen your author brand.</p>
-        </div>
-
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 7h16v10H4z"/><path class="icon-stroke" d="M8 11h8"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Media Kits & Graphic Design</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">High-quality visuals and promotional materials that make your book stand out.</p>
-        </div>
-
-        <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-          <div class="flex items-center justify-center mb-4">
-            <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3c3 2 6 2 9 0v18H3V3c3 2 6 2 9 0z"/></svg>
-          </div>
-          <h4 class="title-font text-lg font-semibold text-center mb-2">Custom Campaigns</h4>
-          <p class="text-sm text-[color:var(--muted)] text-center">Eye-catching trailers and visuals that capture your book’s mood.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
- <!-- PACKAGES -->
-<!-- <section id="packages" class="py-20 px-6 bg-white">
-  <div class="max-w-6xl mx-auto">
-    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-10">TOUR PACKAGES</h2>
-
-    <div class="grid md:grid-cols-3 gap-8"> -->
-      <!-- Basic -->
-      <!-- <article class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col transition-transform duration-300 transform hover:scale-105 hover:shadow-lg">
-        <h3 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Basic Tour</h3>
-        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-          <li>5+ Verified Reviewers (Bookstagram)</li>
-          <li>7-Day Tour</li>
-          <li>ARC distribution & coordination</li>
-          <li>End-of-tour report</li>
-        </ul>
-        <div class="text-[color:var(--deep-brown)] font-semibold mb-4">
-          Starting at <span class="text-[color:var(--tan)]">Custom Pricing</span>
-        </div>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-           class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-           Choose Basic
-        </a>
-      </article> -->
-
-      <!-- Standard -->
-      <!-- <article class="relative border-2 border-[rgba(212,163,115,0.12)] rounded-2xl p-8 text-center shadow-lg flex flex-col transition-transform duration-300 transform hover:scale-105 hover:shadow-2xl" style="background:linear-gradient(180deg, #fffaf5, #fff9f2);">
-        <div class="absolute -top-4 left-1/2 -translate-x-1/2">
-          <span class="px-4 py-1 rounded-full text-sm font-semibold" style="background:var(--tan); color: white;">POPULAR</span>
-        </div>
-        <h3 class="title-font font-bold text-2xl mt-6 mb-4 text-[color:var(--deep-brown)]">Standard Tour</h3>
-        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-          <li>10+ Reviewers (Instagram + Goodreads)</li>
-          <li>10-Day Tour</li>
-          <li>1 Custom Teaser/Trailer</li>
-          <li>Full platform promotion</li>
-        </ul>
-        <div class="text-[color:var(--deep-brown)] font-semibold mb-4">
-          Starting at <span class="text-[color:var(--tan)]">Custom Pricing</span>
-        </div>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-           class="inline-block px-6 py-2 rounded-full text-sm font-medium" style="background:var(--deep-brown); color:white;">
-           Choose Standard
-        </a>
-      </article> -->
-
-      <!-- Premium -->
-      <!-- <article class="card-cream rounded-2xl p-8 text-center shadow-sm flex flex-col transition-transform duration-300 transform hover:scale-105 hover:shadow-lg">
-        <h3 class="title-font font-bold text-2xl mb-4 text-[color:var(--deep-brown)]">Premium Tour</h3>
-        <ul class="space-y-3 text-sm text-[color:var(--muted)] mb-6 flex-grow">
-          <li>15+ Reviewers & Features</li>
-          <li>2-Week Tour</li>
-          <li>Trailer + Teaser + Interview</li>
-          <li>Detailed analytics report</li>
-        </ul>
-        <div class="text-[color:var(--deep-brown)] font-semibold mb-4">
-          Starting at <span class="text-[color:var(--tan)]">Custom Pricing</span>
-        </div>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSdfy5I19VqDmo15uCYUWMHxvgxqKW1FXHBfJpYDnjg_tc4CaQ/viewform?fbzx=-7226033558286043726"
-           class="inline-block px-6 py-2 rounded-full text-sm font-medium border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-           Choose Premium
-        </a>
-      </article>
-    </div> -->
-
-    <!-- <div class="text-center mt-10">
-      <p class="text-sm text-[color:var(--muted)]">
-        Introductory discounts available for a limited time. Contact us for a tailored quote.
+<!-- HERO -->
+<header class="hero-bg min-h-screen flex items-center justify-center relative pt-16">
+  <div class="w-full max-w-5xl px-6 py-28">
+    <div class="mx-auto hero-card rounded-3xl p-10 md:p-16 shadow-lg flex flex-col items-center text-center">
+      <h1 class="title-font hero-title text-4xl md:text-5xl font-bold mb-4">Welcome to Lumos Book Tours</h1>
+      <p class="text-base md:text-lg mb-6 italic text-[color:var(--muted)]">where stories shine brighter</p>
+      <p class="max-w-3xl text-[16px] md:text-[18px] mb-8 text-[color:var(--dark-text)]">
+        We help indie authors bring their books to life through creative, engaging and well-organized virtual tours.
+        From captivating reviews to interactive events, Lumos connects your book with passionate readers worldwide.
       </p>
+      <div class="flex gap-4 flex-col sm:flex-row">
+        <a href="#services" class="inline-block px-8 py-3 rounded-full font-medium text-sm shadow-sm"
+           style="background: linear-gradient(90deg,var(--deep-brown), #6a4a3a); color: #fff;">Our Services</a>
+        <a href="packages.html" class="inline-block px-8 py-3 rounded-full font-medium text-sm border-2 border-[color:var(--tan)] text-[color:var(--deep-brown)] bg-white/80">Tour Packages</a>
+      </div>
     </div>
   </div>
-</section> -->
+</header>
 
-<!-- Bookstagrammer Sign-Up -->
-<section id="bookstagram" class="py-20 px-6 bg-white">
+<!-- ABOUT -->
+<section id="about" class="py-20 px-6 bg-white">
   <div class="max-w-6xl mx-auto">
-    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">
-      Become a Tour Host
-    </h2>
-
-    <div class="grid md:grid-cols-3 gap-9">
-      <!-- Requirement Card -->
-      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-        <div class="flex items-center justify-center mb-4">
-          <!-- icon: camera -->
-          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none">
-            <path class="icon-stroke" d="M4 7h16v10H4z"/>
-            <circle class="icon-stroke" cx="12" cy="12" r="3"/>
-          </svg>
-        </div>
-        <h4 class="title-font text-lg font-semibold text-center mb-2">
-          Active Instagram Account
-        </h4>
-        <p class="text-sm text-[color:var(--muted)] text-center">
-          Must have a public Bookstagram or book-related Instagram profile.
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-8">About Lumos Book Tours</h2>
+    <div class="grid md:grid-cols-2 gap-10 items-start">
+      <div class="space-y-6 text-[color:var(--dark-text)]">
+        <p class="text-lg">
+          Lumos Book Tours is dedicated to supporting indie authors with tailored, affordable promotional services that truly make an impact. We specialize in virtual book tours, ARC promotions and social media campaigns that connect your book with engaged readers and reviewers worldwide.
         </p>
       </div>
-
-      <!-- Perks Card -->
-      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-        <div class="flex items-center justify-center mb-4">
-          <!-- icon: gift -->
-          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none">
-            <path class="icon-stroke" d="M20 12v8H4v-8"/>
-            <path class="icon-stroke" d="M12 4v16"/>
-            <path class="icon-stroke" d="M2 8h20"/>
-          </svg>
-        </div>
-        <h4 class="title-font text-lg font-semibold text-center mb-2">
-          Exclusive Perks
-        </h4>
-        <p class="text-sm text-[color:var(--muted)] text-center">
-          Get free ARCs, sneak peeks, and be part of exclusive author campaigns.
+      <div class="space-y-6 text-[color:var(--dark-text)]">
+        <p class="text-lg">
+          Our goal is to make book promotion accessible — so every author, regardless of budget, can gain visibility, credibility, and reader reach. At Lumos, we believe in quality over quantity, genuine connections, and delivering results without overwhelming costs. Let us help you shine.
         </p>
       </div>
-
-      <!-- Commitment Card -->
-      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
-        <div class="flex items-center justify-center mb-4">
-          <!-- icon: calendar -->
-          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none">
-            <path class="icon-stroke" d="M3 5h18v16H3z"/>
-            <path class="icon-stroke" d="M3 10h18"/>
-          </svg>
-        </div>
-        <h4 class="title-font text-lg font-semibold text-center mb-2">
-          Flexible Commitment
-        </h4>
-        <p class="text-sm text-[color:var(--muted)] text-center">
-          Choose the campaigns that suit your schedule and interests.
-        </p>
-      </div>
-    </div>
-
-    <!-- Sign-up Button -->
-    <div class="text-center mt-12">
-      <a href="https://forms.gle/oexNmwJSrggLJBtQ8" 
-         target="_blank"
-         class="inline-block rounded-full px-8 py-3 text-sm font-medium" 
-         style="background:var(--deep-brown); color:white;">
-         Become a Tour Host
-      </a>
     </div>
   </div>
 </section>
 
+<!-- WHY LUMOS -->
+<section class="bg-[color:var(--warm-cream)] py-16 px-6">
+  <div class="max-w-6xl mx-auto">
+    <h3 class="title-font text-3xl md:text-4xl font-bold text-center mb-10">Why Lumos Book Tours?</h3>
+    <div class="grid md:grid-cols-3 gap-8">
+      <div class="p-6 card-cream rounded-2xl shadow-sm">
+        <div class="flex items-start gap-4">
+          <svg class="w-12 h-12 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 12c4-4 6-4 9-3 3 1 4 4 7 4"/></svg>
+          <div>
+            <h4 class="title-font font-semibold text-lg mb-1">We take care of promotion</h4>
+            <p class="text-sm text-[color:var(--muted)]">As a writer, your energy belongs in creating great stories, not navigating endless promotion. At Lumos, we handle the marketing, outreach and reader engagement so you don't have to. Our affordable, personalized book tours help you reach real readers and grow your audience without the hefty price tag.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 card-cream rounded-2xl shadow-sm">
+        <div class="flex items-start gap-4">
+          <svg class="w-12 h-12 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 19c2-3 5-6 9-6s7 3 9 6"/></svg>
+          <div>
+            <h4 class="title-font font-semibold text-lg mb-1">Tailored, affordable packages</h4>
+            <p class="text-sm text-[color:var(--muted)]">Lumos isn't just a business — it's a dream. I'm not here to build a brand, I'm here to build a community. As a passionate reader, I personally read every book I tour, creating tailored content, engaging graphics, and aesthetics that perfectly match your book's unique vibe.</p>
+          </div>
+        </div>
+      </div>
+      <div class="p-6 card-cream rounded-2xl shadow-sm">
+        <div class="flex items-start gap-4">
+          <svg class="w-12 h-12 flex-shrink-0" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 12c4-4 6-4 9-3 3 1 4 4 7 4"/></svg>
+          <div>
+            <h4 class="title-font font-semibold text-lg mb-1">Strategic and Professional Promotion</h4>
+            <p class="text-sm text-[color:var(--muted)]">With experience in professional editing, book promotion and social media marketing, we've worked with authors, indie publishers, and content creators to deliver impactful, results-driven campaigns. Whether you're launching your debut or boosting sales for an existing release, we ensure your book gets the attention it deserves.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <svg class="mt-10" viewBox="0 0 1440 100" preserveAspectRatio="none">
+    <path d="M0 100 C360 0, 1080 160, 1440 60 L1440 0 L0 0 Z" fill="var(--bg-cream)"></path>
+  </svg>
+</section>
 
-  <!-- Contact -->
+<!-- TESTIMONIALS -->
+<section id="testimonials" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">What Authors Are Saying</h2>
+    <div class="grid md:grid-cols-3 gap-8 items-start">
+
+      <div class="rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-1">
+            "Hello, I'm K.loral, an indie author writing dark fantasy, and I just want to give a huge thank you to LumosBooktours. It has been such a wonderful organization to work with. I was hesitant in the beginning, but they really went above and beyond to make me comfortable. They adapted to my needs and my wishes in this tour and have been both professional and kind every single day, keeping me up to date on everything happening in my tour."
+          </p>
+          <button class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer text-sm" onclick="toggleText('testimonial-text-1', this)">Read more</button>
+        </div>
+        <div class="mt-6 flex gap-4 items-center">
+          <div class="bg-[color:var(--dark-text)] rounded-2xl flex items-center justify-center text-xl text-white w-12 h-12 flex-shrink-0">KL</div>
+          <div>
+            <h4 class="title-font font-semibold">K.Loral</h4>
+            <p class="text-sm text-[color:var(--muted)]">Dark Fantasy Author</p>
+            <div class="text-[color:var(--tan)]">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-2">
+            Your communication was brilliant, you kept me updated regularly and created lots of fun and interesting posts which made the tour unique. You have a great pool of reviewers, who went above and beyond in being creative with their posts. I felt it was good value for money, and would definitely use your services in the future!
+          </p>
+          <button class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer text-sm" onclick="toggleText('testimonial-text-2', this)">Read more</button>
+        </div>
+        <div class="mt-6 flex gap-4 items-center">
+          <div class="bg-[color:var(--dark-text)] rounded-2xl flex items-center justify-center text-xl text-white w-12 h-12 flex-shrink-0">ET</div>
+          <div>
+            <h4 class="title-font font-semibold">Estelle Tudor</h4>
+            <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
+            <div class="text-[color:var(--tan)]">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="rounded-2xl py-8 px-6 bg-[color:var(--bg-cream)] flex flex-col justify-between">
+        <div>
+          <p class="text-[color:var(--dark-text)] italic line-clamp-3 transition-all duration-300" id="testimonial-text-3">
+            As an Indie author I'd definitely recommend working with Lumos. I approached them for promotional content (reels) and they did not disappoint. They were super friendly, quick and incredible. In less than a week I was given what I purchased. On top of that they made sure there was enough communication for me to agree on what she'd make.
+          </p>
+          <button class="text-[color:var(--dark-text)] font-semibold mt-2 underline cursor-pointer text-sm" onclick="toggleText('testimonial-text-3', this)">Read more</button>
+        </div>
+        <div class="mt-6 flex gap-4 items-center">
+          <div class="bg-[color:var(--dark-text)] rounded-2xl flex items-center justify-center text-xl text-white w-12 h-12 flex-shrink-0">ED</div>
+          <div>
+            <h4 class="title-font font-semibold">E.L. Deliza</h4>
+            <p class="text-sm text-[color:var(--muted)]">Indie Author</p>
+            <div class="text-[color:var(--tan)]">★★★★★</div>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section id="services" class="py-20 px-6 bg-[color:var(--bg-cream)]">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">SERVICES WE OFFER</h2>
+    <div class="grid md:grid-cols-3 gap-9">
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 6h12v12H3z"/><path class="icon-stroke" d="M7 6c1.5 1.5 3 1.5 4.5 0"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Book Tours (Bookstagram)</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Tailored campaigns with scheduled reviews, spotlights, and giveaways to elevate your book's visibility.</p>
+        <div class="text-center mt-4">
+          <a href="book-tours.html" class="text-xs font-semibold text-[color:var(--deep-brown)] underline hover:text-[color:var(--tan)] transition">Learn more →</a>
+        </div>
+      </div>
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3v10"/><path class="icon-stroke" d="M8 18l4 3 4-3"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Cover Reveals & Launches</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Dedicated posts designed to create excitement and anticipation before your release.</p>
+      </div>
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 11h4l8-5v14l-8-5H3z"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Instagram Promotions</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Expertly crafted content, reels, and shout-outs to maximize your reach and engagement.</p>
+      </div>
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 7h18v4H3z"/><path class="icon-stroke" d="M6 11v6"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Author Interviews & Guest Posts</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Personal, authentic features to strengthen your author brand.</p>
+      </div>
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 7h16v10H4z"/><path class="icon-stroke" d="M8 11h8"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Media Kits & Graphic Design</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">High-quality visuals and promotional materials that make your book stand out.</p>
+      </div>
+
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M12 3c3 2 6 2 9 0v18H3V3c3 2 6 2 9 0z"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">PA & Marketing Support</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Ongoing content, reels, ARC management and social media support for authors who need a helping hand.</p>
+        <div class="text-center mt-4">
+          <a href="pa-support.html" class="text-xs font-semibold text-[color:var(--deep-brown)] underline hover:text-[color:var(--tan)] transition">Learn more →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- BECOME A TOUR HOST -->
+<section id="bookstagram" class="py-20 px-6 bg-white">
+  <div class="max-w-6xl mx-auto">
+    <h2 class="title-font text-3xl md:text-4xl font-bold text-center mb-12">Become a Tour Host</h2>
+    <div class="grid md:grid-cols-3 gap-9">
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M4 7h16v10H4z"/><circle class="icon-stroke" cx="12" cy="12" r="3"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Active Instagram Account</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Must have a public Bookstagram or book-related Instagram profile.</p>
+      </div>
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M20 12v8H4v-8"/><path class="icon-stroke" d="M12 4v16"/><path class="icon-stroke" d="M2 8h20"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Exclusive Perks</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Get free ARCs, sneak peeks, and be part of exclusive author campaigns.</p>
+      </div>
+      <div class="card-cream rounded-2xl p-6 text-[color:var(--dark-text)]">
+        <div class="flex items-center justify-center mb-4">
+          <svg class="w-16 h-16" viewBox="0 0 24 24" fill="none"><path class="icon-stroke" d="M3 5h18v16H3z"/><path class="icon-stroke" d="M3 10h18"/></svg>
+        </div>
+        <h4 class="title-font text-lg font-semibold text-center mb-2">Flexible Commitment</h4>
+        <p class="text-sm text-[color:var(--muted)] text-center">Choose the campaigns that suit your schedule and interests.</p>
+      </div>
+    </div>
+    <div class="text-center mt-12">
+      <a href="https://forms.gle/oexNmwJSrggLJBtQ8" target="_blank"
+         class="inline-block rounded-full px-8 py-3 text-sm font-medium text-white"
+         style="background: var(--deep-brown);">Become a Tour Host</a>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
 <section id="contact" class="py-16 px-6 bg-[color:var(--warm-cream)]">
   <div class="max-w-4xl mx-auto text-center">
     <h2 class="title-font text-3xl md:text-4xl font-bold mb-4">Ready to Shine?</h2>
     <p class="text-[color:var(--muted)] mb-8">Let's work together to make your book tour magical.</p>
-
     <div class="bg-white card-cream rounded-2xl p-8 text-center shadow-sm mb-8 w-full">
-      <p class="text-[color:var(--dark-text)] mb-3">
-        <span class="font-semibold">Email:</span> lumosbooktours@gmail.com
-      </p>
-      <p class="text-[color:var(--dark-text)] mb-4">
-        <span class="font-semibold">Instagram:</span> @lumosbooktours
-      </p>
+      <p class="text-[color:var(--dark-text)] mb-3"><span class="font-semibold">Email:</span> lumosbooktours@gmail.com</p>
+      <p class="text-[color:var(--dark-text)] mb-4"><span class="font-semibold">Instagram:</span> @lumosbooktours</p>
       <p class="text-sm italic text-[color:var(--muted)]">We typically respond within 24–48 hours.</p>
     </div>
-
     <a href="mailto:lumosbooktours@gmail.com"
-       class="inline-block px-8 py-3 rounded-full text-lg font-medium"
-       style="background:var(--deep-brown); color:white;">
-       Contact Us Now
-    </a>
+       class="inline-block px-8 py-3 rounded-full text-lg font-medium text-white"
+       style="background: var(--deep-brown);">Contact Us Now</a>
   </div>
 </section>
 
-  <!-- Footer -->
+<!-- Footer -->
 <footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
   <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
-    
-    <!-- Logo & tagline -->
     <div class="flex flex-col items-center md:items-start text-center md:text-left">
-      <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2"> 
-      <p class="text-sm text-[color:rgba(255,255,255,0.85)] italic">
-        where stories shine brighter
-      </p>
+      <img src="images/logo.jpg" alt="Lumos Book Tours Logo" class="h-12 mb-2">
+      <p class="text-sm text-[color:rgba(255,255,255,0.85)] italic">where stories shine brighter</p>
     </div>
-
-    <!-- Navigation -->
     <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
-      <a href="#" class="text-sm footer-link">Home</a>
-      <a href="#services" class="text-sm footer-link">Services</a>
-      <a href="#packages" class="text-sm footer-link">Packages</a>
-      <!-- <a href="#bookstagram-signup" class="text-sm footer-link">Become a Tour Host</a> -->
-      <a href="#contact" class="text-sm footer-link">Contact</a>
+      <a href="#"               class="text-sm footer-link">Home</a>
+      <a href="#services"       class="text-sm footer-link">Services</a>
+      <a href="book-tours.html" class="text-sm footer-link">Book Tours</a>
+      <a href="pa-support.html" class="text-sm footer-link">PA Support</a>
+      <a href="packages.html"   class="text-sm footer-link">Packages</a>
+      <a href="#bookstagram"    class="text-sm footer-link">Become a Tour Host</a>
+      <a href="policy.html"     class="text-sm footer-link">Policy</a>
+      <a href="#contact"        class="text-sm footer-link">Contact</a>
     </nav>
   </div>
-
-  <!-- Copyright -->
   <div class="text-center mt-6 text-sm text-[color:rgba(255,255,255,0.7)]">
     &copy; <span id="year"></span> Lumos Book Tours. All rights reserved.
   </div>
 </footer>
 
-  <script>
-    // set current year
-    document.getElementById('year').textContent = new Date().getFullYear();
-    
-    // Navbar functionality
-    const hamburger = document.getElementById('hamburger');
-    const navLinks = document.getElementById('navLinks');
-    
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('active');
-      navLinks.classList.toggle('active');
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => {
+    hamburger.classList.toggle('active');
+    navLinks.classList.toggle('active');
+  });
+  document.querySelectorAll('#navLinks a').forEach(link => {
+    link.addEventListener('click', () => {
+      hamburger.classList.remove('active');
+      navLinks.classList.remove('active');
     });
-    
-    // Close mobile menu when clicking a link
-    document.querySelectorAll('#navLinks a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('active');
-        navLinks.classList.remove('active');
-      });
-    });
-    
-    // Change navbar style on scroll
-    window.addEventListener('scroll', () => {
-      const navbar = document.querySelector('.navbar');
-      if (window.scrollY > 50) {
-        navbar.classList.add('scrolled');
-      } else {
-        navbar.classList.remove('scrolled');
-      }
-    });
+  });
+  window.addEventListener('scroll', () => {
+    document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50);
+  });
   function toggleText(id, btn) {
-    const textElement = document.getElementById(id);
-    textElement.classList.toggle("line-clamp-3");
-    
-    if (textElement.classList.contains("line-clamp-3")) {
-      btn.innerText = "Read more";
-    } else {
-      btn.innerText = "Read less";
-    }
+    const el = document.getElementById(id);
+    el.classList.toggle('line-clamp-3');
+    btn.innerText = el.classList.contains('line-clamp-3') ? 'Read more' : 'Read less';
   }
-
-  </script>
+</script>
 </body>
 </html>
