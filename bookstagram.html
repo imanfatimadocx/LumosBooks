@@ -33,8 +33,8 @@
         Love reading and sharing books on Instagram? Join our Bookstagram Tour Host team! As a host, you’ll receive exclusive ARCs, promote amazing authors, and be part of a community that celebrates indie stories.
       </p>
 
-      <a href="https://docs.google.com/forms/d/e/1FAIpQLSeSGwq.../viewform"
-         target="_blank"
+      <a href="https://forms.gle/jbUafxzQPzKgBwSc8"
+         target="_blank" rel="noopener"
          class="inline-block px-8 py-3 rounded-full font-semibold border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
          Apply Now
       </a>
@@ -42,7 +42,8 @@
   </section>
 
   <footer class="text-center py-6 text-sm text-[color:var(--muted)] bg-[color:var(--warm-cream)]">
-    © 2025 Lumos Book Tours. All rights reserved.
+    © <span id="year"></span> Lumos Book Tours. All rights reserved.
   </footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
 </body>
 </html>
