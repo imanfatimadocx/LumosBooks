@@ -1,49 +1,99 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
+  <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>Become a Tour Host | Lumos Book Tours</title>
   <link rel="icon" type="image/png" href="./images/logo.jpeg">
+  <title>Become a Tour Host - Lumos Book Tours</title>
   <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
   <style>
-    :root{
-      --bg-cream:#f6f1e7; --warm-cream:#fff9f2; --deep-brown:#5a3e2b; --tan:#d4a373; --muted:#8b7565;
-    }
-    .title-font{font-family:'Playfair Display',serif;color:var(--deep-brown);}
-    .body-font{font-family:'Poppins',sans-serif;color:var(--deep-brown);}
+    :root{ --bg-cream:#f6f1e7; --warm-cream:#fff9f2; --deep-brown:#5a3e2b; --dark-text:#3a2e25; --tan:#d4a373; --muted:#8b7565; }
+    html,body{height:100%;}
+    .title-font{font-family:'Playfair Display',serif;color:var(--deep-brown);letter-spacing:0.6px;}
+    .body-font{font-family:'Poppins',sans-serif;color:var(--dark-text);}
+    .icon-stroke{stroke:var(--deep-brown);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;fill:none;}
     .card-cream{background:linear-gradient(180deg,rgba(255,255,255,0.95),var(--warm-cream));border:1px solid rgba(90,62,43,0.08);}
+    .footer-link:hover{color:var(--tan);}
+    .navbar.scrolled{background-color:rgba(90,62,43,0.95);box-shadow:0 4px 6px rgba(0,0,0,0.1);}
+    .navbar.scrolled .nav-link,.navbar.scrolled .nav-cta,.navbar.scrolled .logo-text{color:white!important;}
+    .navbar.scrolled .hamburger span{background-color:white;}
+    @media(max-width:768px){.navbar.scrolled .nav-links{background-color:rgba(90,62,43,0.95);}.navbar.scrolled .nav-links a{color:white!important;}}
+    .hamburger{display:none;cursor:pointer;}
+    .hamburger span{display:block;width:25px;height:2px;background-color:var(--deep-brown);margin:5px 0;transition:all 0.3s ease;}
+    .nav-links{display:flex;transition:all 0.3s ease;}
+    @media(max-width:768px){
+      .hamburger{display:block;}
+      .nav-links{position:fixed;top:70px;left:-100%;width:100%;height:calc(100vh - 70px);background-color:var(--warm-cream);flex-direction:column;align-items:center;padding:20px 0;transition:all 0.3s ease;}
+      .nav-links.active{left:0;}
+      .hamburger.active span:nth-child(1){transform:rotate(45deg) translate(5px,5px);}
+      .hamburger.active span:nth-child(2){opacity:0;}
+      .hamburger.active span:nth-child(3){transform:rotate(-45deg) translate(5px,-5px);}
+    }
   </style>
 </head>
-<body class="body-font bg-[color:var(--bg-cream)]">
-  <!-- Navbar -->
-  <nav class="w-full py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)] flex justify-between items-center">
+<body class="body-font bg-[color:var(--bg-cream)] leading-relaxed">
+
+<!-- Navbar -->
+<nav class="navbar fixed w-full z-50 py-4 px-6 bg-[color:var(--warm-cream)] border-b border-[color:rgba(90,62,43,0.1)]">
+  <div class="max-w-6xl mx-auto flex justify-between items-center">
     <a href="index.html" class="flex items-center space-x-3">
-      <img src="./images/logo.jpeg" alt="logo" class="h-10">
-      <span class="title-font font-bold text-lg">Lumos Book Tours</span>
+      <img src="./images/logo.jpeg" alt="Lumos Book Tours Logo" class="h-10 w-auto object-contain">
+      <span class="title-font text-xl font-bold text-[color:var(--deep-brown)] logo-text">Lumos Book Tours</span>
     </a>
-    <a href="index.html" class="text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] font-medium">Back to Home</a>
-  </nav>
-
-  <section class="py-20 px-6">
-    <div class="max-w-3xl mx-auto card-cream p-10 rounded-3xl shadow-lg text-center">
-      <h1 class="title-font text-3xl font-bold mb-6">Become a Tour Host</h1>
-      <p class="mb-6 text-[color:var(--muted)]">
-        Love reading and sharing books on Instagram? Join our Bookstagram Tour Host team! As a host, you’ll receive exclusive ARCs, promote amazing authors, and be part of a community that celebrates indie stories.
-      </p>
-
-      <a href="https://forms.gle/jbUafxzQPzKgBwSc8"
-         target="_blank" rel="noopener"
-         class="inline-block px-8 py-3 rounded-full font-semibold border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
-         Apply Now
-      </a>
+    <div class="hamburger" id="hamburger"><span></span><span></span><span></span></div>
+    <div class="nav-links" id="navLinks">
+      <a href="index.html#about" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">About</a>
+      <a href="index.html#services" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Services</a>
+      <a href="booktours.html" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Book Tours</a>
+      <a href="pa.html" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">PA Support/Reels Creation</a>
+      <a href="bookstagram.html" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link font-semibold underline underline-offset-4" aria-current="page">Become a Tour Host</a>
+      <a href="policy.html" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Policy</a>
+      <a href="contact.html" class="px-2 py-2 text-[color:var(--deep-brown)] hover:text-[color:var(--tan)] transition nav-link">Contact</a>
     </div>
-  </section>
+  </div>
+</nav>
 
-  <footer class="text-center py-6 text-sm text-[color:var(--muted)] bg-[color:var(--warm-cream)]">
-    © <span id="year"></span> Lumos Book Tours. All rights reserved.
-  </footer>
-  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+<section class="pt-32 pb-20 px-6">
+  <div class="max-w-3xl mx-auto card-cream p-10 rounded-3xl shadow-lg text-center">
+    <h1 class="title-font text-3xl font-bold mb-6">Become a Tour Host</h1>
+    <p class="mb-6 text-[color:var(--muted)]">
+      Love reading and sharing books on Instagram? Join our Bookstagram Tour Host team! As a host, you’ll receive exclusive ARCs, promote amazing authors, and be part of a community that celebrates indie stories.
+    </p>
+    <a href="https://forms.gle/jbUafxzQPzKgBwSc8" target="_blank" rel="noopener"
+       class="inline-block px-8 py-3 rounded-full font-semibold border-2 border-[color:var(--deep-brown)] text-[color:var(--deep-brown)] hover:bg-[color:var(--deep-brown)] hover:text-white transition">
+       Apply Now
+    </a>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="bg-[color:var(--deep-brown)] text-white py-10 px-6">
+  <div class="max-w-6xl mx-auto flex flex-col md:flex-row items-center justify-between gap-6">
+    <div class="flex flex-col items-center md:items-start text-center md:text-left">
+      <img src="images/logo.jpeg" alt="Lumos Book Tours Logo" class="h-12 mb-2">
+      <p class="text-sm text-[color:rgba(255,255,255,0.85)] italic">where stories shine brighter</p>
+    </div>
+    <nav class="flex flex-col sm:flex-row flex-wrap gap-4 sm:gap-6 items-center">
+      <a href="index.html" class="text-sm footer-link">Home</a>
+      <a href="index.html#services" class="text-sm footer-link">Services</a>
+      <a href="booktours.html" class="text-sm footer-link">Book Tours</a>
+      <a href="pa.html" class="text-sm footer-link">PA Support</a>
+      <a href="bookstagram.html" class="text-sm footer-link">Become a Tour Host</a>
+      <a href="policy.html" class="text-sm footer-link">Policy</a>
+      <a href="contact.html" class="text-sm footer-link">Contact</a>
+    </nav>
+  </div>
+  <div class="text-center mt-6 text-sm text-[color:rgba(255,255,255,0.7)]">&copy; <span id="year"></span> Lumos Book Tours. All rights reserved.</div>
+</footer>
+
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  const hamburger = document.getElementById('hamburger');
+  const navLinks  = document.getElementById('navLinks');
+  hamburger.addEventListener('click', () => { hamburger.classList.toggle('active'); navLinks.classList.toggle('active'); });
+  document.querySelectorAll('#navLinks a').forEach(link => { link.addEventListener('click', () => { hamburger.classList.remove('active'); navLinks.classList.remove('active'); }); });
+  window.addEventListener('scroll', () => { document.querySelector('.navbar').classList.toggle('scrolled', window.scrollY > 50); });
+</script>
 </body>
 </html>
